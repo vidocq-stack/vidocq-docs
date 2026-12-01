@@ -1,13 +1,29 @@
 = What's new across the Vidocq ecosystem
-:description: What changed across the Vidocq components from the 0.3.0 release to 0.4.0, release by release, and where each component lists it.
+:description: What changed across the Vidocq components since the 0.3.0 release, release by release, and where each component lists it.
 
 [.lead]
-Each component keeps its own What's new page. After the 0.3.0 release the ecosystem shipped two release candidates, 0.4.0-RC1 (2026-10-26) and 0.4.0-RC2, then 0.4.0 (2026-11-24). The page of a component on the 0.4.0 line keeps all three, newest first. The release candidate lines are no longer published: nothing they listed was dropped. This page is the entry point: it says what is new across the components, release by release, then where each one lists it.
+Each component keeps its own What's new page. After the 0.3.0 release the ecosystem shipped two release candidates, 0.4.0-RC1 (2026-10-26) and 0.4.0-RC2, then 0.4.0 (2026-11-24) and 0.5.0 (2026-12-01). The page of a component on the 0.4.0 line keeps 0.4.0 and its two release candidates, newest first; the release candidate lines are no longer published, and nothing they listed was dropped. This page is the entry point: it says what is new across the components, release by release, then where each one lists it.
 
 [#dev]
-== Since 0.4.0 (development line)
+== Since 0.5.0 (development line)
 
-What lands after 0.4.0 is listed first on the What's new page of each component's `dev` line, for example xref:dev@vidocq::whats-new.adoc[Vidocq Runtime] or xref:dev@vauban::whats-new.adoc[Vauban], with the [.tag-new]#NEW# badge on the section it points to.
+What lands after 0.5.0 is listed on the What's new page of each component's `dev` line, for example xref:dev@vidocq::whats-new.adoc[Vidocq Runtime] or xref:dev@vauban::whats-new.adoc[Vauban], with the [.tag-new]#NEW# badge on the section it points to.
+
+[#v0-5-0]
+== Added in 0.5.0 (since 0.4.0)
+
+0.5.0 takes the runtime out of the developer's laptop: it speaks HTTPS with the JDK alone, it reads the client's request through a trusted reverse proxy, and its telemetry reaches an OTLP/gRPC collector. The MicroProfile 7.2 finals replace the release candidates. Read xref:0.5.0@vidocq::whats-new.adoc#final[What's new in Vidocq Runtime] first: it holds the entries an application sees, and the upgrade notes.
+
+=== Component by component
+
+* xref:0.5.0@vidocq::whats-new.adoc#final[Vidocq Runtime] — an HTTPS listener from a PEM pair or a key store, client certificates and `CLIENT-CERT`, TLS on named listeners, plain HTTP redirected or turned off, HSTS; `Forwarded` and `X-Forwarded-*` from trusted proxies; static files, REST and servlets on one prefix; `vidocq run`, extension ids that name the function first, HTTPS in dev mode; every MicroProfile extension brings Ravel, and `vidocq.properties` wins over `application.properties` everywhere.
+* xref:0.5.0@chappe::whats-new.adoc#final[Chappe] — `chappe-grpc-client`, a unary gRPC client over HTTP/2, in cleartext or over TLS.
+* xref:0.5.0@humboldt::whats-new.adoc#final[Humboldt] — Telemetry 2.2 final; OTLP over gRPC; *OTLP/HTTP posts protobuf by default*, so a receiver that accepts JSON only needs `otel.exporter.otlp.protocol=http/json`; a REST client call that gets no response, and an SSE call, end their CLIENT span.
+* xref:0.5.0@grimm::whats-new.adoc#final[Grimm] and xref:0.5.0@cervantes::whats-new.adoc#final[Cervantes] — OpenAPI 4.2 and JWT 2.2.1, the MicroProfile 7.2 finals.
+* xref:0.5.0@cyrano::whats-new.adoc#final[Cyrano] and xref:0.5.0@cassini::whats-new.adoc#final[Cassini] — a client filter hears about a call that fails; response filters run for an SSE method; Cassini answers whether a resource matches a path, and CDI conformance fixes.
+* xref:0.5.0@foy::whats-new.adoc#final[Foy] — Foy answers whether the application serves a request; `getServerPort()` by scheme; a WebSocket sees the client behind a trusted proxy.
+* xref:0.5.0@vauban::whats-new.adoc#final[Vauban], xref:0.5.0@champollion::whats-new.adoc#final[Champollion], xref:0.5.0@bodoni::whats-new.adoc#final[Bodoni] and xref:0.5.0@dirac::whats-new.adoc#final[Dirac] — `<uses>` in `vauban:modularize`; the members of a Protobuf `oneof`; `fn:containsIgnoreCase` and the metrics endpoint independent of the default locale.
+* xref:0.5.0@ibarra::whats-new.adoc#final[Ibarra], xref:0.5.0@peano::whats-new.adoc#final[Peano], xref:0.5.0@mansart::whats-new.adoc#final[Mansart], xref:0.5.0@ravel::whats-new.adoc#final[Ravel], xref:0.5.0@knock::whats-new.adoc#final[Knock], xref:0.5.0@heisenberg::whats-new.adoc#final[Heisenberg], xref:0.5.0@kerckhoffs::whats-new.adoc#final[Kerckhoffs] and xref:0.5.0@noether::whats-new.adoc#final[Noether] — internal fixes only.
 
 [#final]
 == Added in 0.4.0 (since 0.4.0-RC2)
@@ -88,6 +104,6 @@ xref:bodoni::index.adoc[Bodoni], xref:noether::index.adoc[Noether] and xref:kerc
 
 == How these lists are maintained
 
-This page is versionless, so a link from here to a component resolves against that component's latest **final** release unless it says otherwise. The links are therefore pinned: `0.4.0@` for the 0.4.0 line, `dev@` for the development line.
+This page is versionless, so a link from here to a component resolves against that component's latest **final** release unless it says otherwise. The links are therefore pinned: `0.5.0@` for the 0.5.0 line, `0.4.0@` for the 0.4.0 line, `dev@` for the development line.
 
 When a release replaces a release candidate of its train, the release cut keeps the entries of the retired line: the What's new page of each component on the new line becomes cumulative (`scripts/cumulate-whats-new.js`), and the [.tag-new]#NEW# badges are stripped from the pages they were flagging on `main`. The cut does not touch this page: it is updated by hand when a component starts or stops having something to announce.
