@@ -71,6 +71,13 @@ th, td {
   vertical-align: top;
 }
 
+/* Asciidoctor wraps each cell's text in p.tableblock: the last one keeps no paragraph margin,
+   or every row ends on an empty line. */
+td.tableblock > p.tableblock:last-child,
+td.tableblock > .content > :last-child {
+  margin-bottom: 0;
+}
+
 th {
   background: var(--c-bg-warm);
   font-family: var(--font-display);

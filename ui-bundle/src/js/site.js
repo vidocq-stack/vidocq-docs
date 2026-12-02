@@ -100,10 +100,33 @@
     }
   }
 
+  // Inline code in a table cell wraps (code.css). Without help the browser cuts a key such as
+  // spring.profiles.active anywhere; a <wbr> after each '.', '-' and '/' lets it cut between the
+  // parts instead. A <wbr> adds no character, so a copied key stays exact.
+  function addCodeBreakPoints() {
+    var codes = document.querySelectorAll('article.doc td code');
+    Array.prototype.forEach.call(codes, function (code) {
+      var walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+      var texts = [];
+      while (walker.nextNode()) texts.push(walker.currentNode);
+      texts.forEach(function (text) {
+        var parts = text.nodeValue.split(/(?<=[./-])(?=.)/);
+        if (parts.length < 2) return;
+        var frag = document.createDocumentFragment();
+        parts.forEach(function (part, i) {
+          if (i > 0) frag.appendChild(document.createElement('wbr'));
+          frag.appendChild(document.createTextNode(part));
+        });
+        text.parentNode.replaceChild(frag, text);
+      });
+    });
+  }
+
   applyStoredTheme();
   document.addEventListener('DOMContentLoaded', function () {
     setupThemeToggle();
     setupVersionSelector();
     setupNavAccordion();
+    addCodeBreakPoints();
   });
 })();
