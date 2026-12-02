@@ -50,7 +50,7 @@ content:
     # Every component but erasmus and tassis lives in the monorepo since 2026-11-19: its dev docs (main) come from
     # its folder there; its released docs come from the docs-archive branches above.
     - url: https://codefloe.com/Vidocq/vidocq.git
-      branches: [main, docs/0.4.0]
+      branches: [main, docs/0.5.0, docs/0.4.0]
       start_paths:
         - vidocq-runtime/docs/en
         - vidocq-components/vidocq-components-transport/chappe/docs/en
@@ -78,7 +78,7 @@ content:
     # tutorials is versioned like the bricks: HEAD (dev) + the release branches
     # of THIS repo (content/tutorials only differs between them).
     - url: .
-      branches: [HEAD, docs/0.4.0, docs/0.3.0]
+      branches: [HEAD, docs/0.5.0, docs/0.4.0, docs/0.3.0]
       start_paths: [content/tutorials]
 
 ui:
