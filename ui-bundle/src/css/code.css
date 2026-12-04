@@ -12,8 +12,15 @@ td code {
   padding: 0.1em 0.4em;
   border-radius: 0.375rem;
   border: 1px solid color-mix(in srgb, var(--brand-blue-600) 14%, transparent);
-  white-space: nowrap;
   font-size: 0.88em;
+}
+
+/* Inline code in running text stays whole while it fits a line; a longer one wraps rather than widening the page. */
+p code,
+li code,
+dd code,
+dt code {
+  overflow-wrap: anywhere;
 }
 
 /* In a table cell, inline code wraps: a long key or annotation must not push the table out of the
@@ -65,13 +72,3 @@ kbd {
 .hljs-title, .hljs-section, .hljs-name, .hljs-class .hljs-title, .hljs-type { color: var(--c-text); font-weight: 600; }
 .hljs-number, .hljs-literal, .hljs-meta { color: var(--c-link); }
 .hljs-deletion { color: var(--c-warning); }
-
-/* On a phone, a long identifier in running text wraps rather than widening the page. */
-@media (max-width: 800px) {
-  p code,
-  li code,
-  dd code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-}
