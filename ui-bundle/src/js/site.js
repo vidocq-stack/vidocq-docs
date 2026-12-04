@@ -27,13 +27,11 @@
   }
 
   // Global version selector.
-  // - On a versioned page: navigate to the same page in the chosen version
-  //   (each option carries its data-url) and remember the choice.
-  // - On a versionless page (home, tutorials): no navigation — the choice is
-  //   a browsing preference: it is stored and every link on the page that
-  //   targets a versioned component is rewritten to that version (when the
-  //   component publishes it; e.g. a dev-only component keeps its dev link).
-  var STORAGE_VERSION = 'vidocq-docs-version';
+  // - On a versioned page: navigate to the same page in the chosen version (each option carries its data-url).
+  // - On a versionless page (home): no navigation; every link of the page that targets a versioned component is
+  //   rewritten to the chosen version (when the component publishes it; e.g. a dev-only component keeps its link).
+  // No choice is remembered: a versionless page always links to the latest release.
+  var FORMER_STORAGE_VERSION = 'vidocq-docs-version';
 
   function rewriteVersionedLinks(map, pref) {
     var links = document.querySelectorAll('.nav a, article.doc a');
@@ -54,33 +52,22 @@
   }
 
   function setupVersionSelector() {
+    // An earlier version of this script stored the last version read, and sent the reader back to it.
+    try { localStorage.removeItem(FORMER_STORAGE_VERSION); } catch (e) { /* ignore */ }
     var sel = document.querySelector('.component-version-selector');
     if (!sel) return;
     var map = {};
     try { map = JSON.parse(sel.getAttribute('data-site-versions') || '{}'); } catch (e) { /* ignore */ }
     var contextSwitch = sel.hasAttribute('data-context-switch');
-
-    if (contextSwitch) {
-      var pref = null;
-      try { pref = localStorage.getItem(STORAGE_VERSION); } catch (e) { /* ignore */ }
-      if (pref && sel.querySelector('option[value="' + pref + '"]')) {
-        sel.value = pref;
-        rewriteVersionedLinks(map, pref);
-      }
-      sel.addEventListener('change', function () {
-        try { localStorage.setItem(STORAGE_VERSION, this.value); } catch (e) { /* ignore */ }
+    sel.addEventListener('change', function () {
+      if (contextSwitch) {
         rewriteVersionedLinks(map, this.value);
-      });
-    } else {
-      // Remember the version being browsed so versionless pages follow it.
-      try { localStorage.setItem(STORAGE_VERSION, sel.value); } catch (e) { /* ignore */ }
-      sel.addEventListener('change', function () {
-        var opt = this.options[this.selectedIndex];
-        try { localStorage.setItem(STORAGE_VERSION, this.value); } catch (e) { /* ignore */ }
-        var url = opt && opt.getAttribute('data-url');
-        if (url) window.location.href = url;
-      });
-    }
+        return;
+      }
+      var opt = this.options[this.selectedIndex];
+      var url = opt && opt.getAttribute('data-url');
+      if (url) window.location.href = url;
+    });
   }
 
   // Opens the sidebar branch containing the current page. Each section is

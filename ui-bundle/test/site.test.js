@@ -1,0 +1,56 @@
+// node --test ui-bundle/test/*.test.js
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { el, loadSite } = require('./dom');
+
+const MAP = JSON.stringify({ cassini: ['dev', '0.5.0', '0.4.0'] });
+
+function selector(attrs, options) {
+  const sel = el('select', { class: 'component-version-selector', 'data-site-versions': MAP, ...attrs },
+    options.map(([value, url]) => el('option', url ? { value, 'data-url': url } : { value })));
+  sel.value = '0.5.0';
+  Object.defineProperty(sel, 'options', { get: () => sel.children });
+  Object.defineProperty(sel, 'selectedIndex', { get: () => sel.children.findIndex((o) => o.attrs.value === sel.value) });
+  return sel;
+}
+
+function versionless(storage) {
+  const sel = selector({ 'data-context-switch': '' }, [['dev'], ['0.5.0'], ['0.4.0']]);
+  const link = el('a', { href: '../cassini/0.5.0/index.html' });
+  const site = loadSite({ body: el('body', {}, [sel, el('article', { class: 'doc' }, [link])]), storage });
+  return { site, sel, link };
+}
+
+test('a stored version does not rewrite the links of a versionless page', () => {
+  const { site, sel, link } = versionless({ 'vidocq-docs-version': '0.4.0' });
+  assert.equal(link.href, '../cassini/0.5.0/index.html');
+  assert.equal(sel.value, '0.5.0');
+  assert.deepEqual(site.storage, {});
+});
+
+test('choosing a version on a versionless page rewrites its links, without storing it', () => {
+  const { site, sel, link } = versionless({});
+  sel.value = '0.4.0';
+  sel.fire('change');
+  assert.equal(link.href, '/cassini/0.4.0/index.html');
+  assert.deepEqual(site.storage, {});
+});
+
+test('a second choice on a versionless page rewrites the links again', () => {
+  const { sel, link } = versionless({});
+  sel.value = '0.4.0';
+  sel.fire('change');
+  sel.value = 'dev';
+  sel.fire('change');
+  assert.equal(link.href, '/cassini/dev/index.html');
+});
+
+test('choosing a version on a versioned page goes to the same page in that version', () => {
+  const sel = selector({}, [['0.5.0', 'usage.html'], ['0.4.0', '../0.4.0/usage.html']]);
+  const site = loadSite({ body: el('body', {}, [sel]), url: 'http://docs.test/cassini/0.5.0/usage.html' });
+  sel.value = '0.4.0';
+  sel.fire('change');
+  assert.equal(site.location.href, '../0.4.0/usage.html');
+  assert.deepEqual(site.storage, {});
+});

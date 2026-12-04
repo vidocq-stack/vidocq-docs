@@ -8,9 +8,8 @@
  * current component lacks one of them (e.g. erasmus has no 0.2.0), picking it
  * falls back to the site root (home) instead of a dead end.
  *
- * On versionless pages (home, tutorials) the selector is still shown: the
- * latest release is preselected and picking a version jumps to the Vidocq
- * Runtime component in that version.
+ * On versionless pages (home) the selector is still shown: the latest release
+ * is preselected and picking a version rewrites the links of the page.
  */
 module.exports = function versionOptions (options) {
   const ctx = (options && options.data && options.data.root) || {};
@@ -45,10 +44,8 @@ module.exports = function versionOptions (options) {
   if (!siteVersions.length) return [];
 
   if (!current) {
-    // Versionless page (home, tutorials): the selector is a browsing
-    // preference, handled client-side (site.js) — no navigation, links on the
-    // page are rewritten instead. Preselect the latest release; the stored
-    // preference overrides it on load.
+    // Versionless page (home): no navigation, the links of the page are
+    // rewritten client-side (site.js). Preselect the latest release.
     const latestRelease = siteVersions.find((sv) => semverKey(sv.version) !== null) || siteVersions[0];
     return siteVersions.map((sv) => ({
       version: sv.version,
