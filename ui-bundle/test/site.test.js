@@ -85,6 +85,18 @@ test('"On this page" lists the sections of the page, without their badges', () =
   assert.equal(links[1].className, 'toc__link toc__link--sub');
 });
 
+test('only a page with "On this page" keeps a column for it', () => {
+  const main = (headings) => {
+    const toc = el('aside', { class: 'toc' });
+    toc.hidden = true;
+    const element = el('main', {}, [el('article', { class: 'doc' }, headings), toc]);
+    loadSite({ body: el('body', {}, [element]) });
+    return element;
+  };
+  assert.equal(main([el('h2', { id: 'a' }, ['A']), el('h2', { id: 'b' }, ['B'])]).className, 'has-toc');
+  assert.equal(main([el('h2', { id: 'only' }, ['Only'])]).className || '', '');
+});
+
 test('a page with fewer than two sections shows no "On this page"', () => {
   assert.equal(tocPage([]).hidden, true);
   assert.equal(tocPage([el('h2', { id: 'only' }, ['Only'])]).hidden, true);

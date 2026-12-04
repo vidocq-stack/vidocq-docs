@@ -142,6 +142,7 @@
       toc.appendChild(link);
     });
     toc.hidden = false;
+    if (toc.parentNode) toc.parentNode.classList.add('has-toc');
   }
 
   // A folded explanation opens when the address of the page points at it, or at something inside it.

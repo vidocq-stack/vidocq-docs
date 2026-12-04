@@ -43,7 +43,7 @@ const os = require('os');
 const path = require('path');
 const { execSync } = require('child_process');
 const {
-  parseSources, applyRetention, versionedRepos, devStartPaths, versionOf, semverKey, retired: retiredBy, repoDir,
+  parseSources, applyRetention, droppedReleases, versionedRepos, devStartPaths, versionOf, semverKey, retired: retiredBy, repoDir,
   defaultWorkspace,
 } = require('./playbook-sources');
 const { stripNewBadges } = require('./new-badges');
@@ -262,9 +262,11 @@ const known = [...new Set(sources.flatMap((s) => s.branches || []).map(versionOf
 }
 
 // ---- playbooks: retention window -------------------------------------------
+const retention = [];
 for (const file of ['antora-playbook.yml', 'antora-playbook-local.yml']) {
   const p = path.join(ROOT, file);
   const { text, changes } = applyRetention(fs.readFileSync(p, 'utf8'), { version: VERSION, keep: KEEP, versioned: versionedNames });
+  retention.push(...changes);
   act(`${file}: retention window (last ${KEEP} + dev) changes ${changes.length} sources`, () => {
     fs.writeFileSync(p, text);
   });
@@ -287,8 +289,20 @@ for (const file of ['antora-playbook.yml', 'antora-playbook-local.yml']) {
   }
 }
 
+// ---- redirects: the releases that leave the window lead to the latest one ------------------
+{
+  const file = path.join(ROOT, 'scripts/dropped-releases.json');
+  const before = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const after = droppedReleases(before, retention, VERSION);
+  if (after.length > before.length) {
+    act(`redirects: ${after.filter((v) => !before.includes(v)).join(', ')} leaves the window (scripts/dropped-releases.json)`, () => {
+      fs.writeFileSync(file, JSON.stringify(after) + '\n');
+    });
+  }
+}
+
 act('vidocq-docs: commit playbooks + tutorials bump (push it yourself to trigger the deploy)', () => {
-  sh('git add antora-playbook.yml antora-playbook-local.yml content/tutorials scripts/retired-lines.json', ROOT);
+  sh('git add antora-playbook.yml antora-playbook-local.yml content/tutorials scripts/retired-lines.json scripts/dropped-releases.json', ROOT);
   sh(`git commit -q -S -s -m "docs-site: publish the ${VERSION} release line (retention: last ${KEEP} + dev)"`, ROOT);
 });
 

@@ -111,3 +111,13 @@ test('a repository not versioned is left alone', () => {
   assert.deepEqual(parseSources(text).filter((x) => x.repo === 'vidocq').map((x) => x.branches),
     parseSources(PROD).filter((x) => x.repo === 'vidocq').map((x) => x.branches));
 });
+
+test('a release that leaves the window is listed as dropped, so that its addresses redirect', () => {
+  const { droppedReleases } = require('./playbook-sources');
+  const changes = [
+    { repo: 'vidocq', from: ['main', 'docs/0.5.0', 'docs/0.4.0'], to: ['main', 'docs/0.6.0', 'docs/0.5.0'] },
+    { repo: 'old', from: ['docs-archive/0.4.0', 'docs-archive/0.6.0-RC1'], to: [] },
+  ];
+  assert.deepEqual(droppedReleases(['0.3.0'], changes, '0.6.0'), ['0.3.0', '0.4.0']);
+  assert.deepEqual(droppedReleases(['0.3.0'], [], '0.6.0'), ['0.3.0']);
+});

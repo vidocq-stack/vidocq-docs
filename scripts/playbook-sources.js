@@ -138,6 +138,15 @@ function applyRetention(text, { version, keep, versioned }) {
   return { text: lines.join('\n'), changes };
 }
 
+// The releases the window leaves behind, added to `known`: their old addresses redirect (gen-redirects.js). A release
+// candidate that the new line replaces is a retired line instead (retired-lines.json).
+function droppedReleases(known, changes, version) {
+  const kept = new Set(changes.flatMap((c) => c.to.map(versionOf)));
+  const gone = changes.flatMap((c) => c.from.map(versionOf))
+    .filter((v) => v && semverKey(v) >= 0 && !kept.has(v) && !retired(v, version));
+  return [...new Set([...known, ...gone])].sort((a, b) => semverKey(a) - semverKey(b));
+}
+
 // The clone of a repository: <workspace>/<repo>/main in the mani workspace, <workspace>/<repo> next to it otherwise.
 function repoDir(workspace, repo) {
   for (const d of [path.join(workspace, repo, 'main'), path.join(workspace, repo)]) {
@@ -156,5 +165,5 @@ function defaultWorkspace(root) {
 }
 
 module.exports = {
-  parseSources, applyRetention, versionedRepos, devStartPaths, versionOf, semverKey, retired, repoDir, defaultWorkspace,
+  parseSources, applyRetention, droppedReleases, versionedRepos, devStartPaths, versionOf, semverKey, retired, repoDir, defaultWorkspace,
 };

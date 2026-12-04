@@ -21,6 +21,10 @@ class El {
   get id() { return this.attrs.id || ''; }
   get className() { return this.attrs.class || ''; }
   set className(v) { this.attrs.class = v; }
+  get classList() {
+    const element = this;
+    return { add(name) { if (!element.className.split(' ').includes(name)) element.className = `${element.className} ${name}`.trim(); } };
+  }
   get href() { return this.attrs.href; }
   set href(v) { this.attrs.href = v; }
   get textContent() { return this.own + this.children.map((c) => c.textContent).join(''); }

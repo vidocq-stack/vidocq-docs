@@ -72,7 +72,7 @@ served under `/<component>/dev/`). Every page is published under its version
 segment; segment-less URLs 301-redirect to the latest release. Artifact
 versions in pages come from the `project-version` / `release-version`
 attributes set per branch in `docs/en/antora.yml`. The site keeps the **last
-3 releases + dev** — the version dropdown follows the playbook automatically.
+2 releases + dev** — the version dropdown follows the playbook automatically.
 
 On release train X, one command does all of it (cut `docs/X` from every
 versioned repo's `main` — that is what "freezing the dev docs" means — pin
@@ -95,8 +95,8 @@ retention window, and one left without a line leaves the playbook. Its `main`
 takes pull requests only, hence `--bump-branch`: open the pull request of that
 branch afterwards. The script finds the clones in the mani workspace
 (`<repo>/main`) or next to vidocq-docs; `--workspace <dir>` overrides.
-`node --test scripts/*.test.js ui-bundle/test/*.test.js` runs the tests of the scripts and of the UI. A release
-that leaves the window goes into `scripts/dropped-releases.json`, so that its addresses keep redirecting.
+`node --test scripts/*.test.js ui-bundle/test/*.test.js` runs the tests of the scripts and of the UI. The cut adds
+the releases that leave the window to `scripts/dropped-releases.json`, so that their addresses keep redirecting.
 
 Add `--dry-run` to preview, `--include <repo>` the first time a new brick
 (e.g. erasmus) joins the train, `--keep N` to change the retention window.
