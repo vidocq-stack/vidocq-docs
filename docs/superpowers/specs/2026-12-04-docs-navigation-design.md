@@ -111,17 +111,22 @@ parameter and for an entity), when to change it (`-Dio.vidocq.cassini.maxNumberL
 - An old 0.3.0 address redirects to the same page of the latest release, or to its component's home. Anchors of
   0.3.0 pages are not guaranteed: the rule under Anti-goals covers the published versions and `dev`
   **(proposed)**.
-- The new structure and content apply to the latest release and to `dev`. 0.4.0 gets the new look only.
+- The new structure and content apply to every component on the three published lines, 0.4.0 included. Each line
+  documents its own code: keys, defaults and explanations are checked against that version, never copied across.
 - A versionless page always links to the latest release. No stored preference overrides it; changing version on a
   versioned page still goes to the same page in that version **(proposed mechanism)**.
 
 ## Order of work
 
-1. Version memory fix, publishable alone.
-2. Preview: the new UI (tree, width, "On this page", versions) with Cassini as the pilot component, its
-   Configuration page and the agreed explanation, built from local checkouts and served locally. Iterate with the
-   maintainer until satisfied.
-3. After the pilot is approved: the other components, in reviewable batches.
+Everything is built and previewed locally; the site is published once, when every line is ready.
+
+1. The new UI (tree, width, "On this page", versions, version memory fix) with Cassini on `dev` as the pilot
+   component, its Configuration page and the agreed explanation, served locally. Iterate until the maintainer is
+   satisfied: the other components follow this model.
+2. Every other component on `dev`, then the 0.5.0 and 0.4.0 lines, in the same local preview.
+3. Publication: one pull request per branch touched (`Vidocq/vidocq`: `main`, `docs/0.5.0`, `docs/0.4.0`; this
+   repository: `main`, and its `docs/<version>` branches if their tutorials change), merged close together once the
+   maintainer approves the whole preview.
 
 ## Constraints
 
