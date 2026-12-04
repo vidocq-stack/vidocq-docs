@@ -9,6 +9,9 @@
           {{> nav}}
         </aside>
         <article class="doc">
+          {{#if page.title}}
+          <h1 class="page">{{#if (page-component)}}<span class="page__component">{{page-component}}</span> {{/if}}{{{page.title}}}</h1>
+          {{/if}}
           {{{page.contents}}}
         </article>
         <aside class="toc" aria-label="On this page" hidden></aside>

@@ -97,7 +97,7 @@
       var texts = [];
       while (walker.nextNode()) texts.push(walker.currentNode);
       texts.forEach(function (text) {
-        var parts = text.nodeValue.split(/(?<=[./-])(?=.)/);
+        var parts = text.nodeValue.split(/(?<=.[./-])(?=.)/);
         if (parts.length < 2) return;
         var frag = document.createDocumentFragment();
         parts.forEach(function (part, i) {
