@@ -74,7 +74,7 @@ function loadSite({ body, storage = {}, hash = '', url = 'http://docs.test/home/
   const root = el('html', {}, [body]);
   const listeners = {};
   const store = { ...storage };
-  const location = { href: url, hash };
+  const location = { href: url, hash, origin: new URL(url).origin };
   const windowListeners = {};
   const window = {
     location,
