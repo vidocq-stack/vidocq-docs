@@ -64,3 +64,28 @@ test('the menu button of a narrow screen opens and folds the tree', () => {
   button.fire('click');
   assert.equal(nav.className, 'nav');
 });
+
+function tocPage(headings) {
+  const toc = el('aside', { class: 'toc' });
+  toc.hidden = true;
+  loadSite({ body: el('body', {}, [el('article', { class: 'doc' }, headings), toc]) });
+  return toc;
+}
+
+test('"On this page" lists the sections of the page, without their badges', () => {
+  const toc = tocPage([
+    el('h2', { id: 'with-vidocq' }, ['With Vidocq']),
+    el('h3', { id: 'limits' }, ['Limits on numbers ', el('span', { class: 'tag-new' }, ['NEW'])]),
+    el('h2', {}, ['No address']),
+  ]);
+  assert.equal(toc.hidden, false);
+  const links = toc.querySelectorAll('a');
+  assert.deepEqual(links.map((a) => [a.href, a.textContent]),
+    [['#with-vidocq', 'With Vidocq'], ['#limits', 'Limits on numbers']]);
+  assert.equal(links[1].className, 'toc__link toc__link--sub');
+});
+
+test('a page with fewer than two sections shows no "On this page"', () => {
+  assert.equal(tocPage([]).hidden, true);
+  assert.equal(tocPage([el('h2', { id: 'only' }, ['Only'])]).hidden, true);
+});

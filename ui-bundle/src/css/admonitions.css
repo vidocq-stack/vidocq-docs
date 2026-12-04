@@ -92,3 +92,19 @@
   content: "\0021"; /* ! */
   font-weight: 800;
 }
+
+/* On a phone, an admonition (a table in the page) keeps to the column: its text wraps, its listings scroll. */
+@media (max-width: 800px) {
+  .admonitionblock table,
+  .admonitionblock tbody,
+  .admonitionblock tr,
+  .admonitionblock td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .admonitionblock td.content {
+    overflow-wrap: anywhere;
+  }
+}

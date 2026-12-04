@@ -121,12 +121,36 @@
     });
   }
 
+  // "On this page": the sections of the article that have an address.
+  function setupToc() {
+    var toc = document.querySelector('.toc');
+    if (!toc) return;
+    var headings = Array.prototype.filter.call(
+      document.querySelectorAll('article.doc h2, article.doc h3'), function (h) { return h.id; });
+    if (headings.length < 2) return;
+    var title = document.createElement('p');
+    title.className = 'toc__title';
+    title.textContent = 'On this page';
+    toc.appendChild(title);
+    headings.forEach(function (heading) {
+      var copy = heading.cloneNode(true);
+      Array.prototype.forEach.call(copy.querySelectorAll('.tag-new'), function (badge) { badge.remove(); });
+      var link = document.createElement('a');
+      link.setAttribute('href', '#' + heading.id);
+      link.className = heading.tagName === 'H3' ? 'toc__link toc__link--sub' : 'toc__link';
+      link.textContent = copy.textContent.trim();
+      toc.appendChild(link);
+    });
+    toc.hidden = false;
+  }
+
   applyStoredTheme();
   document.addEventListener('DOMContentLoaded', function () {
     setupThemeToggle();
     setupVersionSelector();
     setupNavAccordion();
     setupNavToggle();
+    setupToc();
     addCodeBreakPoints();
   });
 })();

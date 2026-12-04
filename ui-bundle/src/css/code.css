@@ -65,3 +65,13 @@ kbd {
 .hljs-title, .hljs-section, .hljs-name, .hljs-class .hljs-title, .hljs-type { color: var(--c-text); font-weight: 600; }
 .hljs-number, .hljs-literal, .hljs-meta { color: var(--c-link); }
 .hljs-deletion { color: var(--c-warning); }
+
+/* On a phone, a long identifier in running text wraps rather than widening the page. */
+@media (max-width: 800px) {
+  p code,
+  li code,
+  dd code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
