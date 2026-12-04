@@ -70,134 +70,79 @@
   box-shadow: inset 2px 0 0 var(--brand-blue-600);
 }
 
-/* Numérotation chiffres romains pour les sections supérieures */
-.nav > ul {
-  counter-reset: roman;
-}
-
-.nav > ul > li {
-  counter-increment: roman;
-}
-
-/* ── Accès rapide aux modules de l'écosystème ─────────────────────── */
-/* Bloc inséré en tête du sidebar par partials/components-quick-nav.hbs.
-   Liste les 7 composants Antora (home + 6 modules) pour qu'on saute
-   d'un module à l'autre sans repasser par la home. */
-.components-quick-nav {
-  margin: 0 0 1.5rem 0;
-  padding: 0 0 1rem 0;
-  border-bottom: 1px solid var(--c-rule);
-}
-
-.components-quick-nav h3 {
-  margin: 0 0 0.5rem 0;
-  font-size: 0.78rem;
+/* ── One tree: domains, components, and the pages of the current one ── */
+.site-tree__domain {
+  margin: 1.25rem 0 0.25rem;
+  font-size: 0.74rem;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--c-text-soft);
-  font-weight: 600;
-  counter-reset: none;       /* pas de numérotation romaine ici */
 }
 
-.components-quick-nav ul {
+.nav .site-tree__list {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.components-quick-nav__item {
-  margin: 0;
-  padding: 0.15rem 0;
-  counter-increment: none;    /* idem : pas de roman.css */
+.nav .site-tree__component {
+  margin: 0.1rem 0;
 }
 
-.components-quick-nav__item a {
-  display: block;
-  padding: 0.2rem 0.5rem;
-  border-radius: 0.375rem;
-  text-decoration: none;
-  font-size: 0.92rem;
-  color: var(--c-text);
-}
-
-.components-quick-nav__item a:hover {
-  background: color-mix(in srgb, var(--brand-blue-600) 7%, transparent);
+.nav .site-tree__component.is-current > .site-tree__name {
+  font-weight: 700;
   color: var(--c-link);
 }
 
-/* Collapsible Components tree (details/summary, server-side open state) */
-.components-quick-nav__group {
-  margin: 0;
-  padding: 0.15rem 0;
-}
-
-.cqn-summary {
-  display: block;
-  padding: 0.2rem 0.5rem;
-  border-radius: 0.375rem;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--c-text);
-  cursor: pointer;
-  list-style: none;
-  user-select: none;
-}
-
-.cqn-summary::-webkit-details-marker { display: none; }
-
-.cqn-summary::before {
-  content: '▸';
-  display: inline-block;
-  width: 1em;
-  font-size: 0.8em;
-  color: var(--c-text-soft);
-  transition: transform 0.15s;
-}
-
-.cqn-details[open] > .cqn-summary::before {
-  transform: rotate(90deg);
-}
-
-.cqn-summary:hover {
-  background: color-mix(in srgb, var(--brand-blue-600) 7%, transparent);
-  color: var(--c-link);
-}
-
-.cqn-summary--category {
-  font-weight: 500;
-  font-size: 0.88rem;
-}
-
-.cqn-details > ul {
-  margin-left: 0.9rem;
-  border-left: 1px solid var(--c-rule);
-  padding-left: 0.35rem;
-}
-
-.components-quick-nav__item.is-current > a {
-  background: color-mix(in srgb, var(--brand-blue-600) 10%, transparent);
-  color: var(--c-link);
-  font-weight: 600;
-}
-
-.components-quick-nav__item.is-home > a {
-  font-style: italic;
-}
-
-.components-quick-nav__spec {
+.site-tree__spec {
   font-size: 0.85em;
   color: var(--c-text-soft);
 }
 
-.components-quick-nav__hint {
-  font-size: 0.78rem;
-  color: var(--c-text-soft);
-  font-style: italic;
-  margin-left: 0.3em;
+.site-tree__preview {
+  font-size: 0.7em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--c-rule);
+  border-radius: 0.25rem;
+  padding: 0 0.25rem;
+  color: var(--c-warning);
 }
 
-.component-nav-title {
-  margin-top: 0;
+.nav .site-tree__pages > ul {
+  margin: 0.1rem 0 0.5rem 0.6rem;
+  padding-left: 0.4rem;
+  border-left: 1px solid var(--c-rule);
+}
+
+/* On a narrow screen the whole tree is folded behind a button. */
+.nav-toggle {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .nav-toggle {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    color: var(--c-text);
+    background: var(--c-bg-card);
+    border: 1px solid var(--c-rule);
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
+
+  .nav .site-tree {
+    display: none;
+  }
+
+  .nav.is-open .site-tree {
+    display: block;
+  }
 }
 
 /* ── Accordéon des sections (details/summary) ─────────────────────── */

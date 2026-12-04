@@ -109,11 +109,24 @@
     });
   }
 
+  // Narrow screens: the tree is folded behind a button.
+  function setupNavToggle() {
+    var button = document.querySelector('.nav-toggle');
+    var nav = document.querySelector('.nav');
+    if (!button || !nav) return;
+    button.addEventListener('click', function () {
+      var open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', open);
+      nav.className = open ? 'nav is-open' : 'nav';
+    });
+  }
+
   applyStoredTheme();
   document.addEventListener('DOMContentLoaded', function () {
     setupThemeToggle();
     setupVersionSelector();
     setupNavAccordion();
+    setupNavToggle();
     addCodeBreakPoints();
   });
 })();

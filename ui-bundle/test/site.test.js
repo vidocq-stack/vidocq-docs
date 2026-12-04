@@ -54,3 +54,13 @@ test('choosing a version on a versioned page goes to the same page in that versi
   assert.equal(site.location.href, '../0.4.0/usage.html');
   assert.deepEqual(site.storage, {});
 });
+
+test('the menu button of a narrow screen opens and folds the tree', () => {
+  const button = el('button', { class: 'nav-toggle', 'aria-expanded': 'false' });
+  const nav = el('aside', { class: 'nav' }, [button]);
+  loadSite({ body: el('body', {}, [nav]) });
+  button.fire('click');
+  assert.equal(nav.className, 'nav is-open');
+  button.fire('click');
+  assert.equal(nav.className, 'nav');
+});

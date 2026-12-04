@@ -1,0 +1,13 @@
+{{#with (site-tree)}}
+  <nav class="site-tree" aria-label="{{i18n 'components'}}">
+    <ul class="site-tree__list">
+      {{#each top}}{{> site-tree-entry}}{{/each}}
+    </ul>
+    {{#each domains}}
+      <p class="site-tree__domain">{{label}}</p>
+      <ul class="site-tree__list">
+        {{#each items}}{{> site-tree-entry}}{{/each}}
+      </ul>
+    {{/each}}
+  </nav>
+{{/with}}

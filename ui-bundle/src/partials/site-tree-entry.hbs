@@ -1,0 +1,6 @@
+<li class="site-tree__component{{#if isCurrent}} is-current{{/if}}">
+  {{#if url}}<a class="site-tree__name" href="{{relativize url}}">{{else}}<span class="site-tree__name">{{/if}}{{title}}{{#if spec}} <span class="site-tree__spec">({{spec}})</span>{{/if}}{{#if preview}} <span class="site-tree__preview">preview</span>{{/if}}{{#if url}}</a>{{else}}</span>{{/if}}
+  {{#if pages}}
+    <div class="site-tree__pages">{{> nav-items pages}}</div>
+  {{/if}}
+</li>

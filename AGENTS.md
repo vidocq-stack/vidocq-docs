@@ -70,11 +70,15 @@ Jakarta EE / MicroProfile spec implementations.
   in the brick components.
 
 ### Canonical navigation (section order)
-`index` → `getting-started` → `usage` → `concepts` → `internals` → `tck` →
-`performance` → `reference` → `migration`
+`index` → `getting-started` → `configuration` → `usage` → "Concepts and internals" (`concepts`, `internals`) →
+`reference` → `tck` → `performance` → `whats-new` → `migration`
+
+`configuration` holds every setting of a component: those of its Vidocq extension first ("With Vidocq"), then
+"Standalone", then "System properties". `reference` keeps the API, artifacts and modules. The documentation of an
+extension lives with the component it assembles.
 
 Multi-module projects (e.g. Vidocq, Mansart) may append `modules/*` / `sub-modules/*`
-sub-pages after `migration`.
+sub-pages after `usage`.
 
 ### TCK / Performance rule (not mutually exclusive)
 - Every **spec implementation** — i.e. **all projects except Chappe and Vidocq** — MUST

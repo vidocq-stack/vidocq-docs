@@ -1,8 +1,2 @@
-{{> components-quick-nav}}
-
-{{#if page.componentVersion}}
-  <h3 class="component-nav-title">{{page.componentVersion.title}}</h3>
-{{/if}}
-{{#each page.navigation}}
-  {{> nav-items items}}
-{{/each}}
+<button type="button" class="nav-toggle" aria-expanded="false">Menu</button>
+{{> site-tree}}
