@@ -48,8 +48,13 @@ latest release. The maintainer is satisfied with a preview of the real site befo
 - Domains **(proposed)**: Vidocq Runtime, Transport, Jakarta EE Core, Jakarta EE Web Profile, MicroProfile, as in
   the repository layout; preview components keep a visible *preview* mark.
 - Pages of a component, in this order: Overview, Getting started, **Configuration**, Usage, Concepts and internals,
-  Reference (API, modules), TCK, What's new, Migration. A component without one of them omits it. A component
-  without any setting has no Configuration page **(proposed)**.
+  Reference (API, modules), TCK, Performance, What's new, Migration. A component without one of them omits it. A
+  component without any setting has no Configuration page **(proposed)**.
+- *Concepts and internals* is a group of the tree over the two existing pages: no page is merged or renamed. Pages
+  outside this list (the runtime's Security, Dev services, Dev console, testing, shipping, migration guides, module
+  pages) keep their place and nesting, after Usage **(proposed)**.
+- `erasmus` and `tassis`, built from their own repositories, appear in the tree with their pages unchanged; the
+  *Jakarta EE Platform* group of today's menu stays **(proposed)**.
 - The tree opens on the current component; the others are folded. On a narrow screen the whole tree is folded.
 - On the right, an "On this page" list, hidden on narrow screens **(proposed)**.
 
@@ -67,8 +72,10 @@ One page per component, `configuration.adoc`, with up to three sections:
 2. **Standalone**: the settings of the component used without Vidocq.
 3. **System properties**: those that apply in both cases.
 
-The keys of an extension live with the component it assembles. An extension that assembles no single component
-stays in the runtime's documentation **(proposed)**. *Getting started* follows the same order, With Vidocq first,
+The documentation of an extension lives with the component it assembles: not its keys only, but its whole section
+of today's shared page (startup report, dev console panel, anomaly codes, guides). Keys and their explanations go to
+*Configuration*, the rest to *Usage* or to pages under it **(proposed split)**. An extension that assembles no single
+component stays in the runtime's documentation **(proposed)**. *Getting started* follows the same order, With Vidocq first,
 then Standalone **(proposed)**. *Reference* keeps API, artifacts and modules and links to Configuration.
 
 The pages of the runtime whose addresses are listed under Anti-goals keep existing, with every listed anchor. A
@@ -101,7 +108,8 @@ parameter and for an entity), when to change it (`-Dio.vidocq.cassini.maxNumberL
 
 - Published: the latest release (default), the previous one and `dev`: today 0.5.0, 0.4.0 and `dev`. 0.3.0 leaves.
   The retention of `scripts/cut-docs-release.js` becomes the last two releases plus `dev` **(proposed)**.
-- An old 0.3.0 address redirects to the same page of the latest release, or to its component's home
+- An old 0.3.0 address redirects to the same page of the latest release, or to its component's home. Anchors of
+  0.3.0 pages are not guaranteed: the rule under Anti-goals covers the published versions and `dev`
   **(proposed)**.
 - The new structure and content apply to the latest release and to `dev`. 0.4.0 gets the new look only.
 - A versionless page always links to the latest release. No stored preference overrides it; changing version on a
