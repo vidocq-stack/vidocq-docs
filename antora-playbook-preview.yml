@@ -15,8 +15,8 @@ antora:
 output:
   dir: ./build/preview
 
-# Preview of a documentation change before publication (scripts/preview.sh): the `dev` line is read from two local
-# worktrees (the monorepo's train/docs-pilot and this one), the released lines from their published branches.
+# Preview of a documentation change before publication (scripts/preview.sh): `dev` and 0.5.0 are read from local
+# worktrees (the monorepo's train/docs-pilot and train/docs-pilot-0.5.0, and this one), 0.4.0 from its published branch.
 content:
   sources:
     - url: https://codefloe.com/Vidocq/erasmus.git
@@ -49,8 +49,32 @@ content:
         - vidocq-components/vidocq-components-microprofile/grimm/docs/en
         - vidocq-preview/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/noether/docs/en
         - vidocq-preview/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/kerckhoffs/docs/en
+    - url: ../../../vidocq/main
+      branches: [train/docs-pilot-0.5.0]
+      worktrees: '*'
+      start_paths:
+        - vidocq-runtime/docs/en
+        - vidocq-components/vidocq-components-transport/chappe/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-core/vauban/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-core/champollion/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-core/cassini/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/foy/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/peano/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/ibarra/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/bodoni/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/mansart/docs/en
+        - vidocq-components/vidocq-components-microprofile/ravel/docs/en
+        - vidocq-components/vidocq-components-microprofile/knock/docs/en
+        - vidocq-components/vidocq-components-microprofile/dirac/docs/en
+        - vidocq-components/vidocq-components-microprofile/heisenberg/docs/en
+        - vidocq-components/vidocq-components-microprofile/cervantes/docs/en
+        - vidocq-components/vidocq-components-microprofile/cyrano/docs/en
+        - vidocq-components/vidocq-components-microprofile/humboldt/docs/en
+        - vidocq-components/vidocq-components-microprofile/grimm/docs/en
+        - vidocq-preview/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/noether/docs/en
+        - vidocq-preview/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/kerckhoffs/docs/en
     - url: https://codefloe.com/Vidocq/vidocq.git
-      branches: [docs/0.5.0, docs/0.4.0]
+      branches: [docs/0.4.0]
       start_paths:
         - vidocq-runtime/docs/en
         - vidocq-components/vidocq-components-transport/chappe/docs/en

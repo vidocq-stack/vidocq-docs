@@ -5,6 +5,8 @@
 }
 
 html {
+  /* An anchor stops below the fixed header, not behind it. */
+  scroll-padding-top: calc(var(--header-height) + 1rem);
   font-size: 18px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;

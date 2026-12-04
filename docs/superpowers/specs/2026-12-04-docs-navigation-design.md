@@ -47,7 +47,8 @@ latest release. The maintainer is satisfied with a preview of the real site befo
 - One tree on the left: domain, component, pages. The separate list of components goes away.
 - Domains **(proposed)**: Vidocq Runtime, Transport, Jakarta EE Core, Jakarta EE Web Profile, MicroProfile, as in
   the repository layout; preview components keep a visible *preview* mark.
-- Pages of a component, in this order: Overview, Getting started, **Configuration**, Usage, Concepts and internals,
+- Pages of a component, in this order: Overview, Getting started, **Integration** (added after the first preview: Vidocq by
+  the CLI or Maven, then the other stacks), **Configuration**, Usage, Concepts and internals,
   Reference (API, modules), TCK, Performance, What's new, Migration. A component without one of them omits it. A
   component without any setting has no Configuration page **(proposed)**.
 - *Concepts and internals* is a group of the tree over the two existing pages: no page is merged or renamed. Pages

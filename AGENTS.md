@@ -70,11 +70,14 @@ Jakarta EE / MicroProfile spec implementations.
   in the brick components.
 
 ### Canonical navigation (section order)
-`index` → `getting-started` → `configuration` → `usage` → "Concepts and internals" (`concepts`, `internals`) →
+`index` → `getting-started` → `integration` → `configuration` → `usage` → "Concepts and internals" (`concepts`, `internals`) →
 `reference` → `tck` → `performance` → `whats-new` → `migration`
 
+`integration` puts the component in a stack: Vidocq (CLI, then Maven alone), then the other containers and servers. Each
+recipe ends with a request that answers, and says whether a test runs it or which versions it was tried on by hand.
 `configuration` holds every setting of a component: those of its Vidocq extension first ("With Vidocq"), then
-"Standalone", then "System properties". `reference` keeps the API, artifacts and modules. The documentation of an
+"Standalone", then its other parts (client, Maven plugin), then "System properties". A setting that is not obvious has a
+folded explanation: why it exists, what you observe, when to change it, what it does not cover. `reference` keeps the API, artifacts and modules. The documentation of an
 extension lives with the component it assembles.
 
 Multi-module projects (e.g. Vidocq, Mansart) may append `modules/*` / `sub-modules/*`
