@@ -1,0 +1,148 @@
+site:
+  title: Vidocq
+  start_page: home::index.adoc
+  url: http://localhost:4180
+
+urls:
+  latest_version_segment: ''
+  latest_version_segment_strategy: redirect:from
+  redirect_facility: netlify
+
+antora:
+  extensions:
+    - '@antora/lunr-extension'
+
+output:
+  dir: ./build/preview
+
+# Preview of a documentation change before publication (scripts/preview.sh): the `dev` line is read from two local
+# worktrees (the monorepo's train/docs-pilot and this one), the released lines from their published branches.
+content:
+  sources:
+    - url: https://codefloe.com/Vidocq/erasmus.git
+      branches: [main]
+      start_paths: [docs/en]
+    - url: https://codefloe.com/Vidocq/tassis.git
+      branches: [main]
+      start_paths: [docs/en]
+    - url: ../../../vidocq/main
+      branches: [train/docs-pilot]
+      worktrees: '*'
+      start_paths:
+        - vidocq-runtime/docs/en
+        - vidocq-components/vidocq-components-transport/chappe/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-core/vauban/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-core/champollion/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-core/cassini/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/foy/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/peano/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/ibarra/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/bodoni/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/mansart/docs/en
+        - vidocq-components/vidocq-components-microprofile/ravel/docs/en
+        - vidocq-components/vidocq-components-microprofile/knock/docs/en
+        - vidocq-components/vidocq-components-microprofile/dirac/docs/en
+        - vidocq-components/vidocq-components-microprofile/heisenberg/docs/en
+        - vidocq-components/vidocq-components-microprofile/cervantes/docs/en
+        - vidocq-components/vidocq-components-microprofile/cyrano/docs/en
+        - vidocq-components/vidocq-components-microprofile/humboldt/docs/en
+        - vidocq-components/vidocq-components-microprofile/grimm/docs/en
+        - vidocq-preview/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/noether/docs/en
+        - vidocq-preview/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/kerckhoffs/docs/en
+    - url: https://codefloe.com/Vidocq/vidocq.git
+      branches: [docs/0.5.0, docs/0.4.0]
+      start_paths:
+        - vidocq-runtime/docs/en
+        - vidocq-components/vidocq-components-transport/chappe/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-core/vauban/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-core/champollion/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-core/cassini/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/foy/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/peano/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/ibarra/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/bodoni/docs/en
+        - vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/mansart/docs/en
+        - vidocq-components/vidocq-components-microprofile/ravel/docs/en
+        - vidocq-components/vidocq-components-microprofile/knock/docs/en
+        - vidocq-components/vidocq-components-microprofile/dirac/docs/en
+        - vidocq-components/vidocq-components-microprofile/heisenberg/docs/en
+        - vidocq-components/vidocq-components-microprofile/cervantes/docs/en
+        - vidocq-components/vidocq-components-microprofile/cyrano/docs/en
+        - vidocq-components/vidocq-components-microprofile/humboldt/docs/en
+        - vidocq-components/vidocq-components-microprofile/grimm/docs/en
+        - vidocq-preview/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/noether/docs/en
+        - vidocq-preview/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/kerckhoffs/docs/en
+    - url: ../../main
+      branches: [train/docs-navigation]
+      worktrees: '*'
+      start_paths: [content/home, content/tutorials]
+    - url: https://codefloe.com/Vidocq/vidocq-docs.git
+      branches: [docs/0.5.0, docs/0.4.0]
+      start_paths: [content/tutorials]
+
+ui:
+  bundle:
+    url: ./ui-bundle/build/ui-bundle.zip
+    snapshot: true
+
+asciidoc:
+  extensions:
+    - asciidoctor-kroki
+  attributes:
+    experimental: ''
+    idprefix: ''
+    idseparator: '-'
+    source-highlighter: highlight.js
+    chappe-version: '@'
+
+    # Local builds default to the public Kroki mirror so a build works without
+    # the Foix VPN; override with --attribute kroki-server-url=... if needed.
+    kroki-server-url: https://kroki.vidocq.dev
+    kroki-fetch-diagram: true
+    kroki-default-format: svg
+
+    # Every component but erasmus and tassis is a folder of the monorepo, Vidocq/vidocq: its attribute points at
+    # that folder, so that {repo-<component>}/BENCH.md is a file of the component.
+    repo-vidocq: 'https://codefloe.com/Vidocq/vidocq'
+    repo-chappe: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-components/vidocq-components-transport/chappe'
+    repo-vauban: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-core/vauban'
+    repo-champollion: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-core/champollion'
+    repo-cassini: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-core/cassini'
+    repo-foy: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/foy'
+    repo-peano: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/peano'
+    repo-ibarra: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/ibarra'
+    repo-bodoni: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/bodoni'
+    repo-mansart: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/mansart'
+    repo-noether: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-preview/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/noether'
+    repo-kerckhoffs: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-preview/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/kerckhoffs'
+    repo-ravel: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-components/vidocq-components-microprofile/ravel'
+    repo-knock: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-components/vidocq-components-microprofile/knock'
+    repo-dirac: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-components/vidocq-components-microprofile/dirac'
+    repo-heisenberg: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-components/vidocq-components-microprofile/heisenberg'
+    repo-cervantes: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-components/vidocq-components-microprofile/cervantes'
+    repo-cyrano: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-components/vidocq-components-microprofile/cyrano'
+    repo-humboldt: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-components/vidocq-components-microprofile/humboldt'
+    repo-grimm: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-components/vidocq-components-microprofile/grimm'
+    repo-erasmus: 'https://codefloe.com/Vidocq/erasmus'
+    repo-tassis: 'https://codefloe.com/Vidocq/tassis'
+    repo-benchmarks: 'https://codefloe.com/Vidocq/vidocq-benchmarks'
+
+    spec-rest-4: 'https://jakarta.ee/specifications/restful-ws/4.0/'
+    spec-servlet-6-1: 'https://jakarta.ee/specifications/servlet/6.1/'
+    spec-jsonp-2-1: 'https://jakarta.ee/specifications/jsonp/2.1/'
+    spec-jsonb-3-0: 'https://jakarta.ee/specifications/jsonb/3.0/'
+    spec-cdi-4-1: 'https://jakarta.ee/specifications/cdi/4.1/'
+    spec-data-1: 'https://jakarta.ee/specifications/data/1.0/'
+    spec-jpa-3-2: 'https://jakarta.ee/specifications/persistence/3.2/'
+    spec-validation-3-1: 'https://jakarta.ee/specifications/bean-validation/3.1/'
+    spec-mp-config: 'https://microprofile.io/specifications/microprofile-config/'
+    spec-mp-health: 'https://microprofile.io/specifications/microprofile-health/'
+    spec-mp-metrics: 'https://microprofile.io/specifications/microprofile-metrics/'
+    spec-mp-openapi: 'https://microprofile.io/specifications/microprofile-open-api/'
+    spec-mp-jwt: 'https://microprofile.io/specifications/microprofile-jwt-auth/'
+    spec-mp-rest-client: 'https://microprofile.io/specifications/microprofile-rest-client/'
+    spec-mp-fault-tolerance: 'https://microprofile.io/specifications/microprofile-fault-tolerance/'
+    spec-mp-telemetry: 'https://microprofile.io/specifications/microprofile-telemetry/'
+
+    url-jep: 'https://openjdk.org/jeps'
+    url-jakarta: 'https://jakarta.ee'
