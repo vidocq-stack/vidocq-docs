@@ -15,8 +15,8 @@ antora:
 output:
   dir: ./build/preview
 
-# Preview of a documentation change before publication (scripts/preview.sh): `dev` and 0.5.0 are read from local
-# worktrees (the monorepo's train/docs-pilot and train/docs-pilot-0.5.0, and this one), 0.4.0 from its published branch.
+# Preview of a documentation change before publication (scripts/preview.sh): the three lines are read from local
+# worktrees of the monorepo, train/docs-pilot (dev), train/docs-pilot-0.5.0 and train/docs-pilot-0.4.0.
 content:
   sources:
     - url: https://codefloe.com/Vidocq/erasmus.git
@@ -73,8 +73,9 @@ content:
         - vidocq-components/vidocq-components-microprofile/grimm/docs/en
         - vidocq-preview/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/noether/docs/en
         - vidocq-preview/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/kerckhoffs/docs/en
-    - url: https://codefloe.com/Vidocq/vidocq.git
-      branches: [docs/0.4.0]
+    - url: ../../../vidocq/main
+      branches: [train/docs-pilot-0.4.0]
+      worktrees: '*'
       start_paths:
         - vidocq-runtime/docs/en
         - vidocq-components/vidocq-components-transport/chappe/docs/en
