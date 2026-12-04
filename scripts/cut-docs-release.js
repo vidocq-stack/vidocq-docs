@@ -2,7 +2,7 @@
 // Cut the documentation for a release train.
 //
 //   node scripts/cut-docs-release.js --version 0.3.0 --next 0.4.0-SNAPSHOT \
-//        [--include erasmus] [--keep 3] [--bump-branch <name>] [--dry-run]
+//        [--include erasmus] [--keep 2] [--bump-branch <name>] [--dry-run]
 //
 // A release candidate (--version 0.4.0-RC1) is cut the same way, but its docs line is marked
 // `prerelease: true`: it appears in the version dropdown without becoming the default one, and
@@ -58,7 +58,7 @@ const flag = (name) => args.includes('--' + name);
 
 const VERSION = opt('version');
 const NEXT = opt('next');
-const KEEP = parseInt(opt('keep', '3'), 10);
+const KEEP = parseInt(opt('keep', '2'), 10);
 const WORKSPACE = path.resolve(ROOT, opt('workspace', defaultWorkspace(ROOT)));
 const INCLUDE = [];
 for (let i = 0; i < args.length; i++) if (args[i] === '--include') INCLUDE.push(args[i + 1]);

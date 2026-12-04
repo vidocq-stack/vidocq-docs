@@ -20,16 +20,6 @@ antora:
 
 content:
   sources:
-    - url: ../../vidocq/main
-      branches: [docs/0.3.0]
-      start_paths: [docs/en]
-    # The released docs of the bricks: each docs-archive/<version> branch of the monorepo holds <brick>/docs/en of
-    # every brick's docs/<version> (their former repositories were deleted). Fetch them into the local clone first.
-    - url: ../../vidocq/main
-      branches: [docs-archive/0.3.0]
-      start_paths: [vauban/docs/en, ravel/docs/en, cassini/docs/en, champollion/docs/en, chappe/docs/en, foy/docs/en,
-                    mansart/docs/en, knock/docs/en, humboldt/docs/en, grimm/docs/en, dirac/docs/en, heisenberg/docs/en,
-                    cervantes/docs/en, cyrano/docs/en]
     # erasmus has never been released: dev docs only.
     - url: ../../erasmus/main
       branches: [main]
@@ -68,7 +58,7 @@ content:
     # tutorials is versioned like the bricks: HEAD (dev) + the release branches
     # of THIS repo (content/tutorials only differs between them).
     - url: .
-      branches: [HEAD, docs/0.5.0, docs/0.4.0, docs/0.3.0]
+      branches: [HEAD, docs/0.5.0, docs/0.4.0]
       start_paths: [content/tutorials]
 
 ui:

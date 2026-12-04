@@ -95,7 +95,8 @@ retention window, and one left without a line leaves the playbook. Its `main`
 takes pull requests only, hence `--bump-branch`: open the pull request of that
 branch afterwards. The script finds the clones in the mani workspace
 (`<repo>/main`) or next to vidocq-docs; `--workspace <dir>` overrides.
-`node --test scripts/` runs the tests of the playbook rewriting.
+`node --test scripts/*.test.js ui-bundle/test/*.test.js` runs the tests of the scripts and of the UI. A release
+that leaves the window goes into `scripts/dropped-releases.json`, so that its addresses keep redirecting.
 
 Add `--dry-run` to preview, `--include <repo>` the first time a new brick
 (e.g. erasmus) joins the train, `--keep N` to change the retention window.

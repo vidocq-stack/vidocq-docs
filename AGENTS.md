@@ -32,7 +32,7 @@ Source blocks containing attributes need `subs=attributes+`.
 `node scripts/cut-docs-release.js --version X --next <snapshot>` from
 vidocq-docs, then push. It cuts `docs/X` from every versioned repo's `main`
 (freezing the dev docs), pins the branch's `antora.yml`, bumps `main` to the
-next SNAPSHOT, and applies the retention window (**last 3 releases + dev**)
+next SNAPSHOT, and applies the retention window (**last 2 releases + dev**)
 to both playbooks — the version dropdown follows the playbook automatically.
 `--include <repo>` for a brick's first release, `--dry-run` to preview.
 The monorepo is cut once: `docs/X` pins every `antora.yml` under the start
