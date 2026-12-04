@@ -1,0 +1,18 @@
+[
+  "/vidocq/dev/reference.html#microprofile-config-keys",
+  "/vidocq/dev/modules/vidocq-runtime-extensions.html#keys-of-every-mount",
+  "/vidocq/dev/modules/vidocq-runtime-extensions.html#static-files",
+  "/vidocq/dev/modules/vidocq-runtime-extensions.html#https",
+  "/vidocq/dev/modules/vidocq-runtime-extensions.html#schema-migration-keys",
+  "/vidocq/dev/modules/vidocq-runtime-extensions.html#naming",
+  "/vidocq/dev/modules/vidocq-runtime-extensions.html#noether-persistence",
+  "/vidocq/dev/modules/vidocq-runtime-extensions.html#servlet",
+  "/vidocq/dev/modules/vidocq-runtime-extensions.html#foy-websocket",
+  "/vidocq/dev/modules/vidocq-runtime-extensions.html#cassini-rest-report",
+  "/vidocq/dev/modules/vidocq-runtime-extensions.html#cassini-rest-live",
+  "/vidocq/dev/modules/vidocq-runtime-extensions.html#rest-as-servlet",
+  "/vidocq/dev/modules/vidocq-runtime-extensions.html#declarative-mounts",
+  "/cassini/dev/reference.html#configuration",
+  "/cassini/dev/reference.html#free-port",
+  "/cassini/dev/reference.html#number-limits"
+]
