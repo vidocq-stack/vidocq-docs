@@ -108,3 +108,15 @@
     overflow-wrap: anywhere;
   }
 }
+
+/* A listing inside an admonition scrolls in its box: the table of the admonition never grows past the column. */
+@media (min-width: 801px) {
+  .doc .admonitionblock > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  .doc .admonitionblock > table td.icon {
+    width: 4rem;
+  }
+}

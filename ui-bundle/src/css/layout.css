@@ -95,3 +95,8 @@ body.home .body main {
     overflow-wrap: anywhere;
   }
 }
+
+/* A word longer than the column breaks rather than widening the page. */
+.doc {
+  overflow-wrap: break-word;
+}
