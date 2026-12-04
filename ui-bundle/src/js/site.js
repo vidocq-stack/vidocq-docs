@@ -144,13 +144,30 @@
     toc.hidden = false;
   }
 
+  // A folded explanation opens when the address of the page points at it, or at something inside it.
+  function openTargetDetails() {
+    var id;
+    try { id = decodeURIComponent((window.location.hash || '').slice(1)); } catch (e) { return; }
+    var target = id && document.getElementById(id);
+    if (!target) return;
+    var block = target.closest('details');
+    if (!block) return;
+    while (block) {
+      block.setAttribute('open', '');
+      block = block.parentNode && block.parentNode.closest ? block.parentNode.closest('details') : null;
+    }
+    if (typeof target.scrollIntoView === 'function') target.scrollIntoView();
+  }
+
   applyStoredTheme();
+  window.addEventListener('hashchange', openTargetDetails);
   document.addEventListener('DOMContentLoaded', function () {
     setupThemeToggle();
     setupVersionSelector();
     setupNavAccordion();
     setupNavToggle();
     setupToc();
+    openTargetDetails();
     addCodeBreakPoints();
   });
 })();

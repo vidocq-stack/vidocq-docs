@@ -89,3 +89,30 @@ test('a page with fewer than two sections shows no "On this page"', () => {
   assert.equal(tocPage([]).hidden, true);
   assert.equal(tocPage([el('h2', { id: 'only' }, ['Only'])]).hidden, true);
 });
+
+function explanations(hash) {
+  const target = el('details', { id: 'max-number-length-explained' });
+  const other = el('details', { id: 'rest-mode-explained' });
+  const inside = el('details', {}, [el('p', { id: 'inside' })]);
+  const site = loadSite({ body: el('body', {}, [el('article', { class: 'doc' }, [target, other, inside])]), hash });
+  return { site, target, other, inside };
+}
+
+test('an explanation opens when the reader arrives by its link', () => {
+  const { target, other } = explanations('#max-number-length-explained');
+  assert.equal(target.open, true);
+  assert.equal(other.open, false);
+});
+
+test('following a link on the page opens its explanation, and the block around an address', () => {
+  const { site, other, inside } = explanations('');
+  site.navigate('#rest-mode-explained');
+  assert.equal(other.open, true);
+  site.navigate('#inside');
+  assert.equal(inside.open, true);
+});
+
+test('an unknown or odd address opens nothing and breaks nothing', () => {
+  assert.equal(explanations('#nowhere').target.open, false);
+  assert.equal(explanations('#%E0%A4%A').target.open, false);
+});

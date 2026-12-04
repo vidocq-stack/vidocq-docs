@@ -67,3 +67,22 @@
 .nav .tag-new {
   font-size: 0.6rem;
 }
+
+/* A folded explanation ([%collapsible]): an accent bar, and a title that reads as a control. */
+.doc details:not(.nav-group-details) {
+  margin: 1rem 0;
+  padding: 0.6rem 1rem;
+  background: var(--c-bg-card);
+  border: 1px solid var(--c-rule);
+  border-left: 4px solid var(--brand-blue-500);
+  border-radius: 0.5rem;
+}
+
+.doc details > summary.title {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.doc details > .content {
+  margin-top: 0.5rem;
+}
