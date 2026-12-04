@@ -8,6 +8,8 @@ bash scripts/build-local.sh --ui-only
 [[ -d node_modules/@antora ]] || npm ci --no-audit --no-fund
 rm -rf build/preview
 node_modules/.bin/antora --fetch antora-playbook-preview.yml
+# The hosting redirects / to /home/ (gen-redirects.js); the local server does not read those rules.
+cp scripts/preview-root.html build/preview/index.html
 echo "[preview] site: $PWD/build/preview"
 [[ "${1:-}" == "--no-serve" ]] && exit 0
 echo "[preview] http://localhost:$PORT"
