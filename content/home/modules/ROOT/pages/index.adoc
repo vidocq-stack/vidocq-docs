@@ -238,8 +238,8 @@ What works today:
 
 In preview (released, not complete or not certified):
 
-* Noether — Jakarta Persistence 3.2, extracted from Mansart (Mansart keeps Jakarta Data 1.0, which already ships); new in 0.4.0.
-* Kerckhoffs — Jakarta Security 4.0: identity stores, BASIC and FORM authentication, `@RememberMe`, authorization of web resources; new in 0.4.0.
+* Noether — Jakarta Persistence 3.2, extracted from Mansart (Mansart keeps Jakarta Data 1.0, which already ships).
+* Kerckhoffs — Jakarta Security 4.0: identity stores, BASIC and FORM authentication, `@RememberMe`, authorization of web resources.
 
 Work in progress:
 

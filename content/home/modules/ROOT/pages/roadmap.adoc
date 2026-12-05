@@ -121,7 +121,7 @@ Not released yet.
 
 === Noether — Jakarta Persistence 3.2
 
-Preview, new in 0.4.0: released, not certified.
+Preview: released, not certified.
 
 * **Done**: Jakarta Persistence 3.2 provider with entity access generated at build time, H2 and PostgreSQL dialects, on Mansart's pool and transactions, optional CDI integration; Vidocq Runtime extension; official Persistence TCK: **2131 of 2135** pass, no failure, 4 skipped by the TCK, with one fixture backported from upstream — a local run, not a certification.
 * **Coming up**: Jakarta Persistence 3.2 certification.
@@ -129,7 +129,7 @@ Preview, new in 0.4.0: released, not certified.
 
 === Kerckhoffs — Jakarta Security 4.0
 
-Preview, new in 0.4.0: released, not complete and not certified.
+Preview: released, not complete and not certified.
 
 * **Done**: identity stores (in-memory store, `Pbkdf2PasswordHash`), the built-in BASIC and FORM mechanisms, an application's own mechanism, `SecurityContext.authenticate`, `@RememberMe`, Jakarta Authorization for web resources; Vidocq Runtime extension, on Foy and Vauban.
 * **Coming up**: OpenID Connect, the custom FORM mechanism, the database and LDAP identity stores, the full official TCK (xref:kerckhoffs::tck.adoc[TCK status]).
