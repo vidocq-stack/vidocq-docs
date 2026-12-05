@@ -23,12 +23,12 @@ flowchart TB
     subgraph REST["Jakarta REST / Servlet"]
         CASSINI[Cassini<br/>Jakarta REST 4.0]
         FOY[Foy<br/>Jakarta Servlet 6.1]
-        PEANO["Peano<br/>Jakarta EL 6.0 - new in 0.4.0"]
-        IBARRA["Ibarra<br/>Jakarta Pages 4.0 - new in 0.4.0"]
-        BODONI["Bodoni<br/>Jakarta Standard Tag Library 3.0 - new in 0.4.0"]
+        PEANO["Peano<br/>Jakarta EL 6.0"]
+        IBARRA["Ibarra<br/>Jakarta Pages 4.0"]
+        BODONI["Bodoni<br/>Jakarta Standard Tag Library 3.0"]
     end
     subgraph Security["Security"]
-        KERCKHOFFS["Kerckhoffs<br/>Jakarta Security 4.0 - preview, new in 0.4.0"]
+        KERCKHOFFS["Kerckhoffs<br/>Jakarta Security 4.0 - preview"]
     end
     subgraph Serialization["Serialization"]
         CHAMPOLLION[Champollion<br/>JSON-P 2.1 + JSON-B 3.0]
@@ -38,7 +38,7 @@ flowchart TB
     end
     subgraph Persistence["Persistence &amp; validation"]
         MANSART[Mansart<br/>Jakarta Data 1.0 + Transactions]
-        NOETHER["Noether<br/>Jakarta Persistence 3.2 - preview, new in 0.4.0"]
+        NOETHER["Noether<br/>Jakarta Persistence 3.2 - preview"]
         ERASMUS[Erasmus<br/>Jakarta Validation 3.1 - not released yet]
     end
     subgraph Messaging["Messaging"]
@@ -141,15 +141,15 @@ Three reasons:
 | link:{repo-foy}[foy]
 
 | xref:peano::index.adoc[Peano]
-| Jakarta Expression Language 6.0 implementation *(new in 0.4.0)*
+| Jakarta Expression Language 6.0 implementation
 | link:{repo-peano}[peano]
 
 | xref:ibarra::index.adoc[Ibarra]
-| Jakarta Pages 4.0 (JSP) implementation, pages precompiled at build time *(new in 0.4.0)*
+| Jakarta Pages 4.0 (JSP) implementation, pages precompiled at build time
 | link:{repo-ibarra}[ibarra]
 
 | xref:bodoni::index.adoc[Bodoni]
-| Jakarta Standard Tag Library 3.0 (JSTL) implementation *(new in 0.4.0)*
+| Jakarta Standard Tag Library 3.0 (JSTL) implementation
 | link:{repo-bodoni}[bodoni]
 
 | xref:mansart::index.adoc[Mansart]
@@ -157,11 +157,11 @@ Three reasons:
 | link:{repo-mansart}[mansart]
 
 | xref:noether::index.adoc[Noether]
-| Jakarta Persistence 3.2 implementation, extracted from Mansart *(preview, new in 0.4.0)*
+| Jakarta Persistence 3.2 implementation, extracted from Mansart *(preview)*
 | link:{repo-noether}[noether]
 
 | xref:kerckhoffs::index.adoc[Kerckhoffs]
-| Jakarta Security 4.0 implementation *(preview, new in 0.4.0)*
+| Jakarta Security 4.0 implementation *(preview)*
 | link:{repo-kerckhoffs}[kerckhoffs]
 
 | xref:erasmus::index.adoc[Erasmus]
@@ -230,9 +230,9 @@ What works today:
 * Cassini — Jakarta REST 4.0, official TCK green on every test that applies to the Core Profile (xref:cassini::tck.adoc[TCK status]).
 * Champollion — JSON-P 2.1 (**179/179**) + JSON-B 3.0 (**290/295**, the 5 others are disabled in the TCK itself), APT generation.
 * Foy — Servlet 6.1, official TCK **1707 passing of 1714 run** (the 7 skipped are HTTP/2 server push); Jakarta WebSocket 2.2 server, programmatic API.
-* Peano — Jakarta Expression Language 6.0, official TCK **361/361** (new in 0.4.0).
-* Ibarra — Jakarta Pages 4.0, pages precompiled at build time, on Foy and Peano, official TCK **682/682** (new in 0.4.0).
-* Bodoni — Jakarta Standard Tag Library 3.0; the official Tags tests pass **541/541** on Ibarra, Foy and Peano, a compatibility measurement, not a certification (new in 0.4.0).
+* Peano — Jakarta Expression Language 6.0, official TCK **361/361**.
+* Ibarra — Jakarta Pages 4.0, pages precompiled at build time, on Foy and Peano, official TCK **682/682**.
+* Bodoni — Jakarta Standard Tag Library 3.0; the official Tags tests pass **541/541** on Ibarra, Foy and Peano, a compatibility measurement, not a certification.
 * Vidocq Runtime — orchestrator and CLI; the assembled runtime passes **1888 official MicroProfile TCK tests** across all eight component specs (Config, Health, Metrics, Fault Tolerance, JWT, Rest Client, Telemetry, OpenAPI) — the seven of the MicroProfile 7.2 platform, OpenAPI and Telemetry on its release-candidate TCKs, plus Metrics; its Jakarta EE Core Profile 11 compatibility request is filed and accepted.
 * MicroProfile bricks — Config (Ravel), Health (Knock), Metrics (Dirac), Fault Tolerance (Heisenberg), JWT (Cervantes), Rest Client (Cyrano), Telemetry (Humboldt), OpenAPI (Grimm), each wired into Vidocq Runtime through an extension and covered by its own TCK page.
 
