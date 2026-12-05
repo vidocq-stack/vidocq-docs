@@ -4,67 +4,8 @@
 [.lead]
 The Vidocq ecosystem is composed of twenty-two modules — fourteen Jakarta EE bricks, the Vidocq Runtime orchestrator included, plus eight MicroProfile implementations. All but Erasmus and Tassis live in one repository, `Vidocq/vidocq`, and are released together under one version. This page describes their boundaries, their interfaces, and the cross-cutting choices that apply uniformly to all of them.
 
-== C4 view — Container level
-
-[plantuml]
-....
-@startuml
-!include <C4/C4_Container>
-
-title Vidocq Runtime — C4 Container diagram
-
-Person(dev, "Developer", "Writes a MicroProfile + Jakarta REST application")
-System_Ext(jdk, "JDK 25", "Virtual threads, Class-File API, scoped values")
-
-System_Boundary(vidocq, "Vidocq ecosystem") {
-  Container(mps, "Vidocq Runtime", "Java 25", "Bootstrap, lifecycle, extension SPI, jlink/jpackage/Docker packaging")
-
-  Container(chappe, "Chappe", "Java 25", "HTTP/1.1 + HTTP/2 server, WebSocket, virtual threads, RFC 9110/9112/9113")
-  Container(foy, "Foy", "Java 25", "Jakarta Servlet 6.1 implementation")
-  Container(cassini, "Cassini", "Java 25", "Jakarta REST 4.0 / JAX-RS implementation")
-  Container(vauban, "Vauban", "Java 25", "CDI 4.1 Lite container, build-time")
-  Container(champollion, "Champollion", "Java 25", "JSON-P 2.1 + JSON-B 3.0, APT codegen")
-  Container(mansart, "Mansart", "Java 25", "Jakarta Data 1.0 + Transactions 2.0")
-  Container(noether, "Noether", "Java 25", "Jakarta Persistence 3.2 (preview, new in 0.4.0)")
-  Container(kerckhoffs, "Kerckhoffs", "Java 25", "Jakarta Security 4.0 (preview, new in 0.4.0)")
-  Container(erasmus, "Erasmus", "Java 25", "Jakarta Validation 3.1 (not released yet)")
-  Container(peano, "Peano", "Java 25", "Jakarta Expression Language 6.0 (new in 0.4.0)")
-  Container(ibarra, "Ibarra", "Java 25", "Jakarta Pages 4.0, build-time precompilation (new in 0.4.0)")
-  Container(bodoni, "Bodoni", "Java 25", "Jakarta Standard Tag Library 3.0 (new in 0.4.0)")
-  Container(tassis, "Tassis", "Java 25", "Jakarta Messaging 3.1, in-memory broker (not released yet)")
-}
-
-ContainerDb_Ext(db, "JDBC datasource", "H2, PostgreSQL")
-
-Rel(dev, mps, "Declares extensions, builds")
-Rel(mps, cassini, "Starts")
-Rel(mps, foy, "Starts")
-Rel(mps, vauban, "CDI bootstrap")
-Rel(mps, mansart, "Persistence bootstrap")
-
-Rel(cassini, chappe, "HttpExchange")
-Rel(foy, chappe, "HttpExchange")
-Rel(cassini, champollion, "JSON entity provider")
-Rel(cassini, vauban, "@Inject")
-Rel(foy, vauban, "@Inject")
-Rel(mansart, vauban, "@Repository, @Transactional")
-Rel(mansart, db, "JDBC")
-Rel(noether, mansart, "Pool, transactions")
-Rel(ibarra, foy, "JspEngine SPI")
-Rel(ibarra, peano, "Expression Language")
-Rel(bodoni, ibarra, "Tag libraries")
-Rel(bodoni, peano, "Accessor tables")
-Rel(kerckhoffs, foy, "Security SPI")
-Rel(kerckhoffs, vauban, "CDI")
-
-Rel(chappe, jdk, "Virtual threads, sockets")
-Rel(vauban, jdk, "Class-File API")
-Rel(champollion, jdk, "APT")
-
-@enduml
-....
-
-Quick reading:
+[#_c4_view_container_level]
+== Module boundaries
 
 * **Chappe** is the only HTTP entry point. Foy and Cassini never talk to a `ServerSocketChannel` directly — they consume the Chappe exchange SPI.
 * **Vauban** is wired into every module that needs `@Inject` (Cassini, Foy, Mansart, Vidocq Runtime), but depends on no one.
