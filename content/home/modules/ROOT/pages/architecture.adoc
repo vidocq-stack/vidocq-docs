@@ -7,6 +7,56 @@ The Vidocq ecosystem is composed of twenty-two modules — fourteen Jakarta EE b
 [#_c4_view_container_level]
 == Module boundaries
 
+[mermaid]
+....
+flowchart TB
+    DEV(["Developer<br/>writes a MicroProfile + Jakarta REST application"])
+    JDK[["JDK 25<br/>virtual threads, Class-File API, scoped values"]]
+    DB[("JDBC datasource<br/>H2, PostgreSQL")]
+
+    subgraph ECO["Vidocq ecosystem"]
+        RT["Vidocq Runtime<br/>bootstrap, lifecycle, extension SPI,<br/>jlink / jpackage / Docker packaging"]
+        CHAPPE["Chappe<br/>HTTP/1.1 + HTTP/2 server, WebSocket"]
+        FOY["Foy<br/>Jakarta Servlet 6.1"]
+        CASSINI["Cassini<br/>Jakarta REST 4.0"]
+        VAUBAN["Vauban<br/>CDI 4.1 Lite, build time"]
+        CHAMPOLLION["Champollion<br/>JSON-P 2.1 + JSON-B 3.0"]
+        MANSART["Mansart<br/>Jakarta Data 1.0 + Transactions 2.0"]
+        NOETHER["Noether<br/>Jakarta Persistence 3.2 - preview"]
+        KERCKHOFFS["Kerckhoffs<br/>Jakarta Security 4.0 - preview"]
+        PEANO["Peano<br/>Jakarta Expression Language 6.0"]
+        IBARRA["Ibarra<br/>Jakarta Pages 4.0, precompiled at build"]
+        BODONI["Bodoni<br/>Jakarta Standard Tag Library 3.0"]
+        ERASMUS["Erasmus<br/>Jakarta Validation 3.1 - not released yet"]
+        TASSIS["Tassis<br/>Jakarta Messaging 3.1 - not released yet"]
+    end
+
+    DEV -->|"declares extensions, builds"| RT
+    RT -->|starts| CASSINI
+    RT -->|starts| FOY
+    RT -->|"CDI bootstrap"| VAUBAN
+    RT -->|"persistence bootstrap"| MANSART
+    CASSINI -->|"HTTP exchange"| CHAPPE
+    FOY -->|"HTTP exchange"| CHAPPE
+    CASSINI -->|"JSON entity provider"| CHAMPOLLION
+    CASSINI -->|"@Inject"| VAUBAN
+    FOY -->|"@Inject"| VAUBAN
+    MANSART -->|"@Repository, @Transactional"| VAUBAN
+    MANSART -->|JDBC| DB
+    NOETHER -->|"pool, transactions"| MANSART
+    IBARRA -->|"JspEngine SPI"| FOY
+    IBARRA -->|"Expression Language"| PEANO
+    BODONI -->|"tag libraries"| IBARRA
+    BODONI -->|"accessor tables"| PEANO
+    KERCKHOFFS -->|"security SPI"| FOY
+    KERCKHOFFS -->|CDI| VAUBAN
+    CHAPPE -->|"virtual threads, sockets"| JDK
+    VAUBAN -->|"Class-File API"| JDK
+    CHAMPOLLION -->|APT| JDK
+....
+
+Quick reading:
+
 * **Chappe** is the only HTTP entry point. Foy and Cassini never talk to a `ServerSocketChannel` directly — they consume the Chappe exchange SPI.
 * **Vauban** is wired into every module that needs `@Inject` (Cassini, Foy, Mansart, Vidocq Runtime), but depends on no one.
 * **Champollion** is a leaf on the JSON side: Cassini uses it as the default entity provider, but Champollion does not know about Cassini.
