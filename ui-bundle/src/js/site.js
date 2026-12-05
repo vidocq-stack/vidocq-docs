@@ -160,6 +160,100 @@
     if (typeof target.scrollIntoView === 'function') target.scrollIntoView();
   }
 
+  // Every image and diagram of a page has a button that opens it over the page, where it can be enlarged and moved.
+  function setupImageZoom() {
+    var images = document.querySelectorAll('article.doc .imageblock img');
+    Array.prototype.forEach.call(images, function (img) {
+      var block = img.closest('.imageblock');
+      if (block.classList.contains('module-logo') || block.classList.contains('home-logo')) return;
+      var content = img.parentNode;
+      content.classList.add('zoomable');
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'image-zoom';
+      button.title = 'Enlarge';
+      button.setAttribute('aria-label', 'Enlarge the image');
+      button.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+      button.addEventListener('click', function () { openZoom(img); });
+      img.addEventListener('click', function () { openZoom(img); });
+      content.appendChild(button);
+    });
+  }
+
+  function openZoom(source) {
+    var overlay = document.createElement('div');
+    overlay.className = 'zoom-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', source.alt || 'Image');
+    overlay.innerHTML = '<div class="zoom-toolbar">' +
+      '<button type="button" data-zoom="out" title="Zoom out" aria-label="Zoom out">−</button>' +
+      '<button type="button" data-zoom="fit" title="Fit to the window" aria-label="Fit to the window">Fit</button>' +
+      '<button type="button" data-zoom="in" title="Zoom in" aria-label="Zoom in">+</button>' +
+      '<button type="button" data-zoom="close" title="Close (Esc)" aria-label="Close">×</button></div>' +
+      '<div class="zoom-viewport"></div>';
+    var viewport = overlay.querySelector('.zoom-viewport');
+    var img = document.createElement('img');
+    img.src = source.currentSrc || source.src;
+    img.alt = source.alt || '';
+    viewport.appendChild(img);
+    var scale = 1;
+    var natural = 0;
+    function fitWidth() {
+      var w = img.naturalWidth || source.width || 800;
+      var h = img.naturalHeight || source.height || 600;
+      return Math.min((viewport.clientWidth - 32) / w, (viewport.clientHeight - 32) / h) * w;
+    }
+    function apply() { img.style.width = Math.round(natural * scale) + 'px'; }
+    function zoom(factor) { scale = Math.min(8, Math.max(0.25, scale * factor)); apply(); }
+    function close() {
+      document.removeEventListener('keydown', onKey);
+      overlay.remove();
+      document.body.classList.remove('zoom-open');
+      source.focus && source.closest('.zoomable').querySelector('.image-zoom').focus();
+    }
+    function onKey(e) {
+      if (e.key === 'Escape') close();
+      else if (e.key === '+' || e.key === '=') zoom(1.25);
+      else if (e.key === '-') zoom(0.8);
+    }
+    overlay.addEventListener('click', function (e) {
+      var action = e.target.closest('[data-zoom]');
+      if (action) {
+        var what = action.getAttribute('data-zoom');
+        if (what === 'close') close();
+        else if (what === 'in') zoom(1.25);
+        else if (what === 'out') zoom(0.8);
+        else { scale = 1; apply(); }
+      } else if (e.target === viewport) {
+        close();
+      }
+    });
+    viewport.addEventListener('wheel', function (e) {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      zoom(e.deltaY < 0 ? 1.1 : 0.9);
+    }, { passive: false });
+    var drag = null;
+    img.addEventListener('pointerdown', function (e) {
+      drag = { x: e.clientX, y: e.clientY, left: viewport.scrollLeft, top: viewport.scrollTop };
+      img.setPointerCapture(e.pointerId);
+    });
+    img.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      viewport.scrollLeft = drag.left - (e.clientX - drag.x);
+      viewport.scrollTop = drag.top - (e.clientY - drag.y);
+    });
+    img.addEventListener('pointerup', function () { drag = null; });
+    img.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(overlay);
+    document.body.classList.add('zoom-open');
+    function start() { natural = fitWidth(); apply(); }
+    if (img.complete && img.naturalWidth) start(); else img.addEventListener('load', start);
+    overlay.querySelector('[data-zoom="close"]').focus();
+  }
+
   applyStoredTheme();
   window.addEventListener('hashchange', openTargetDetails);
   document.addEventListener('DOMContentLoaded', function () {
@@ -170,5 +264,6 @@
     setupToc();
     openTargetDetails();
     addCodeBreakPoints();
+    setupImageZoom();
   });
 })();
