@@ -405,7 +405,7 @@ Without Docker, the CLI says so and prints the `docker build` command to run lat
 
 == Where to next
 
-* xref:rest-and-database.adoc[Tutorial — REST + database]: give the `todo` app a real database with Mansart (Jakarta Data), PostgreSQL in dev mode and Flyway migrations.
+* xref:rest-and-database.adoc[Tutorial — REST + database]: give the `todo` app a real database with Mansart (Jakarta Data), PostgreSQL in dev mode and a schema migration with VDSMLT.
 * xref:{page-component-version}@vidocq::getting-started.adoc[Runtime getting-started]: the condensed version of this journey.
 * xref:{page-component-version}@vidocq::java-modules.adoc[Java modules in a Vidocq application]: what the tooling checks and writes for you.
 * xref:{page-component-version}@vidocq::concepts.adoc[Runtime concepts]: extensions, build steps, recorders — how the machinery works.

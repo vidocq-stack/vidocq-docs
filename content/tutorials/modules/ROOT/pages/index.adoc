@@ -12,7 +12,7 @@ These tutorials walk you through building real applications with Vidocq, one ste
 | A REST service scaffolded with the CLI: install, create, serve JSON, dev mode, tests, a health check, and a Docker image. *Start here.*
 
 | xref:rest-and-database.adoc[REST + database]
-| The same application extended with persistence: a Jakarta Data repository (Mansart) over a pooled datasource, transactions and a Flyway migration, with PostgreSQL started for you in dev mode and in tests.
+| The same application extended with persistence: a Jakarta Data repository (Mansart) over a pooled datasource, transactions and a schema migration with VDSMLT, with PostgreSQL started for you in dev mode and in tests.
 |===
 
 [#library-tutorial]

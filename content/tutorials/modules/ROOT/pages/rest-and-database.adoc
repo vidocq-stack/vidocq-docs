@@ -1,15 +1,15 @@
 = REST + database
-:description: Add persistence to a Vidocq application — a Jakarta Data repository (Mansart) over a pooled datasource, transactions, Flyway migrations, and PostgreSQL started for you in dev mode and tests.
+:description: Add persistence to a Vidocq application — a Jakarta Data repository (Mansart) over a pooled datasource, transactions, a schema migration with VDSMLT, and PostgreSQL started for you in dev mode and tests.
 
 [.lead]
-This tutorial continues from xref:your-first-app.adoc[Your first Vidocq application] and gives the app a real database: a `Product` entity, a Jakarta Data repository generated at compile time by Mansart, a virtual-thread-native connection pool, `@Transactional` methods and a Flyway migration. In dev mode and in tests, a PostgreSQL container is started for you. Like the first tutorial, it is written for Vidocq `{project-version}`.
+This tutorial continues from xref:your-first-app.adoc[Your first Vidocq application] and gives the app a real database: a `Product` entity, a Jakarta Data repository generated at compile time by Mansart, a virtual-thread-native connection pool, `@Transactional` methods and a schema migration run by VDSMLT, the migration tool Vidocq ships. In dev mode and in tests, a PostgreSQL container is started for you. Like the first tutorial, it is written for Vidocq `{project-version}`.
 
 == What you will build
 
 * `GET /products`, `GET /products?name=…` and `POST /products`, backed by PostgreSQL;
 * a `ProductRepository` interface — its implementation is *generated at compile time*, no run-time proxy;
 * transactions handled by Mansart's Jakarta Transactions manager through Vauban interceptors;
-* the schema created by a Flyway migration.
+* the schema created by a VDSMLT migration script when the application starts.
 
 == Prerequisites
 
@@ -20,32 +20,35 @@ This tutorial continues from xref:your-first-app.adoc[Your first Vidocq applicat
 
 [source,bash]
 ----
-vidocq extension add mansart-data mansart-transactions flyway-migration
+vidocq extension add data-mansart transactions-mansart migration-vdsmlt
 ----
 
 [source]
 ----
-  mansart-pool added too: mansart-data needs it
-✔ Added mansart-pool  (io.vidocq.runtime.extensions.jakartaee.web:vidocq-runtime-mansart-pool-extension)
-✔ Added mansart-data  (io.vidocq.runtime.extensions.jakartaee.web:vidocq-runtime-mansart-data-extension)
-✔ Added mansart-transactions  (io.vidocq.runtime.extensions.jakartaee.web:vidocq-runtime-mansart-transactions-extension)
-✔ Added flyway-migration  (io.vidocq.runtime.extensions.essentials:vidocq-runtime-flyway-migration-extension)
+  pool-mansart added too: data-mansart needs it
+✔ Added pool-mansart  (io.vidocq.runtime.extensions.jakartaee.web:vidocq-runtime-mansart-pool-extension)
+✔ Added data-mansart  (io.vidocq.runtime.extensions.jakartaee.web:vidocq-runtime-mansart-data-extension)
+✔ Added transactions-mansart  (io.vidocq.runtime.extensions.jakartaee.web:vidocq-runtime-mansart-transactions-extension)
+✔ Added migration-vdsmlt  (io.vidocq.runtime.extensions.essentials:vidocq-runtime-vdsmlt-migration-extension)
 ✔ Added org.postgresql:postgresql  (the JDBC driver of the vidocq-runtime-devservice-postgres dev service)
 ✔ Wired vidocq-runtime-devservice-postgres  (on vidocq-runtime-maven-plugin, in test scope with vidocq-runtime-devservices-junit)
-✔ Created src/main/resources/db/migration  (where flyway-migration reads its files; opened in module-info.java)
-✔ module-info.java updated  (requires/opens for mansart-pool, mansart-data, mansart-transactions, flyway-migration)
-✔ vidocq.properties completed  (the settings of mansart-pool, mansart-data, mansart-transactions, flyway-migration, to review: src/main/resources/vidocq.properties)
+✔ Created src/main/resources/db/migration  (where migration-vdsmlt reads its files; opened in module-info.java)
+✔ module-info.java updated  (requires/opens for pool-mansart, data-mansart, transactions-mansart, migration-vdsmlt)
+✔ vidocq.properties completed  (the settings of pool-mansart, data-mansart, transactions-mansart, migration-vdsmlt, to review: src/main/resources/vidocq.properties)
+
+✔ pom.xml updated.
+  Run 'mvn package' (or './mvnw package' if present) to fetch the new dependencies.
 ----
 
 That one command wrote everything the next steps need:
 
 * in `pom.xml`: the four extensions — Mansart Data needs the pool, so it came along — and their code generators; the PostgreSQL driver; the PostgreSQL dev service on the Vidocq plugin, for `vidocq dev`; the same dev service and `vidocq-runtime-devservices-junit` in test scope, for `./mvnw test`;
-* in `module-info.java`: the `requires` of each extension and `opens db.migration;`, marked `// vidocq:<extension>`;
-* in `vidocq.properties`: a commented block per extension, for instance the pool's:
+* in `module-info.java`: the `requires` of each extension, and `opens db.migration;` so that VDSMLT can read its scripts, each line marked `// vidocq:<extension>`;
+* in `vidocq.properties`: the settings to review, here the block of the pool, commented out:
 +
 [source,properties]
 ----
-# mansart-pool: settings written by the Vidocq CLI, yours to edit
+# pool-mansart: settings written by the Vidocq CLI, yours to edit
 # The PostgreSQL dev service sets vidocq.pool.url, .username and .password under vidocq dev, vidocq test and
 # mvn test. Everywhere else (vidocq run, the packaged application), the pool needs them: uncomment them, or
 # set them with `vidocq config set`, which uncomments the line in place.
@@ -53,7 +56,7 @@ That one command wrote everything the next steps need:
 #vidocq.pool.username=todo
 #vidocq.pool.password=todo
 ----
-* the folder `src/main/resources/db/migration`.
+* the folder `src/main/resources/db/migration`, with a `README.md` in it: a package that `module-info.java` opens must hold a file. You can delete it once the folder holds a script.
 
 `vidocq doctor` checks all of it at any time.
 
@@ -70,7 +73,7 @@ CREATE TABLE products (
 );
 ----
 
-Flyway applies it to the `@Default` datasource when the application starts, and records it so it runs once.
+VDSMLT runs it on the `@Default` datasource when the application starts, before the application serves a request, and records it in its history table, `vdsmlt_schema_history`, so that it runs once. A script name is `V<version>__<description>.sql`. Do not edit a script once it ran: VDSMLT compares it with the checksum it recorded, and stops the start. The next change of the schema goes in a new script, `V2__….sql`. The format and the settings: xref:{page-component-version}@vidocq::schema-migration.adoc[Schema migration].
 
 == Step 3 — The entity
 
@@ -183,20 +186,21 @@ public class ProductResource {
 vidocq dev
 ----
 
-The first start pulls the PostgreSQL image; the dev service then starts a container, hands its URL and credentials to the pool, and Flyway creates the table:
+The first start pulls the PostgreSQL image; the dev service then starts a container, hands its URL and credentials to the pool, and VDSMLT creates the table:
 
 [source]
 ----
-[INFO ][…][main][i.v.r.e.e.m.MigrationExtension#configure] : Migration configured: engine=flyway datasources=[default]
-[INFO ][…][main][o.f.c.FlywayExecutor#init] : Database: jdbc:postgresql:******** (PostgreSQL 16.11)
-[INFO ][…][main][i.v.r.c.VidocqBootstrap#start] : Vidocq - Started in 394.872 ms (process running for 519 ms)
+[INFO ][…][main][i.v.r.e.e.m.MigrationExtension#configure] : Migration configured: engine=vdsmlt datasources=[default]
+[INFO ][…][main][i.v.r.e.e.m.v.MigrationRun#apply] : vdsmlt: default applied V1 (products) in … ms
+[INFO ][…][main][i.v.r.e.e.m.MigrationExtension#beforeStart] : Migration done: datasource=default applied=1 version=1
+[INFO ][…][main][i.v.r.c.VidocqBootstrap#doStart] : Vidocq - Started in … ms (process running for … ms)
 ----
 
 Nothing to open in `module-info.java`: `Product` is an entity, but Mansart reaches it through the code its processor generated at compile time (the entity model and `ProductRepositoryImpl`), and the REST extension generated its JSON-B binding, as it did for `Todo`. The build check says so, in dev mode as in a plain `./mvnw package`:
 
 [source]
 ----
-[INFO] Vidocq check-module-info: module-info of 'com.acme.todo' satisfies all 4 extension requirement(s) and opens the 0 package(s) the runtime reaches by reflection.
+[INFO] Vidocq check-module-info: module-info of 'com.acme.todo' satisfies all 1 extension requirement(s) and opens the 0 package(s) the runtime reaches by reflection.
 ----
 
 Try it:
@@ -235,12 +239,12 @@ The tests need a database too: `vidocq-runtime-devservices-junit`, which `extens
 ----
 [INFO] DevService 'postgres' starting…
 [INFO] DevService 'postgres' started
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
 ----
 
 == Step 8 — Outside dev mode
 
-The packaged application (`vidocq build`, `vidocq build docker`) does not start containers: give it its database. Set the three pool keys, for instance:
+The packaged application (`vidocq build`, `vidocq build docker`) does not start containers: give it its database. Its schema is migrated the same way, at its first start. Set the three pool keys, for instance:
 
 [source,bash]
 ----
@@ -254,6 +258,7 @@ vidocq config set vidocq.pool.username todo
 
 * **Named datasources** — declare a second pool with `vidocq.pool.<name>.*` keys and route a repository to it with `@Repository(dataStore = "<name>")`; `@Inject @Named("<name>") DataSource` injects it anywhere. See xref:{page-component-version}@vidocq::modules/vidocq-runtime-extensions.adoc[the runtime extensions page] for the setup.
 * **Repositories shipped in a library** — `@Repository` interfaces of a dependency jar are implemented at build time like yours. See xref:{page-component-version}@mansart::usage.adoc#dependency-repositories[Mansart usage].
+* xref:{page-component-version}@vidocq::schema-migration.adoc[Schema migration] — the scripts VDSMLT reads, its settings, several databases, and what it refuses.
 * xref:{page-component-version}@mansart::usage.adoc[Mansart usage] — derived queries, JDQL, pagination, pool sizing.
 * xref:{page-component-version}@mansart::concepts.adoc[Mansart concepts] — how the repository implementations are generated.
 * xref:{page-component-version}@vidocq::dev-services.adoc[Dev services] — the PostgreSQL, Keycloak and OpenTelemetry dev services, their settings and how to turn them off.
