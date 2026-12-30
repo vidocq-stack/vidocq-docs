@@ -98,7 +98,7 @@ flowchart TB
     TASSIS -.-> VAUBAN
 ....
 
-All the modules but Erasmus and Tassis live in one repository, `Vidocq/vidocq`, and are released together under one version. Vidocq Runtime assembles them through a Quarkus-inspired extension SPI. A dotted arrow is an integration that is optional, or that the Vidocq Runtime extension assembles.
+All the modules but Erasmus live in one repository, `Vidocq/vidocq`, and all of them but Tassis, still in the incubator of that repository, are released together under one version. Vidocq Runtime assembles them through a Quarkus-inspired extension SPI. A dotted arrow is an integration that is optional, or that the Vidocq Runtime extension assembles.
 
 == Why a new runtime?
 
@@ -170,7 +170,7 @@ Three reasons:
 
 | xref:tassis::index.adoc[Tassis]
 | Jakarta Messaging 3.1 provider with its own in-memory broker, open to the network over AMQP 1.0 *(not released yet)*
-| link:{repo-tassis}[Vidocq/tassis]
+| link:{repo-tassis}[tassis]
 
 | xref:ravel::index.adoc[Ravel]
 | MicroProfile Config 3.1 implementation
@@ -226,10 +226,10 @@ the sidebar) follows `main`, the development line.
 What works today:
 
 * Chappe — HTTP/1.1, HTTP/2, WebSocket (RFC 6455), virtual threads, RFC 9110/9112/9113 conformance.
-* Vauban — build-time CDI 4.1 Lite, official CDI Lite TCK **774/774**.
+* Vauban — build-time CDI 4.1 Lite, official CDI Lite TCK **775/775**.
 * Cassini — Jakarta REST 4.0, official TCK green on every test that applies to the Core Profile (xref:cassini::tck.adoc[TCK status]).
 * Champollion — JSON-P 2.1 (**179/179**) + JSON-B 3.0 (**290/295**, the 5 others are disabled in the TCK itself), APT generation.
-* Foy — Servlet 6.1, official TCK **1707 passing of 1714 run** (the 7 skipped are HTTP/2 server push); Jakarta WebSocket 2.2 server, programmatic API.
+* Foy — Servlet 6.1, official TCK **1707 passing of 1714 run** (the 7 skipped are HTTP/2 server push); Jakarta WebSocket 2.2, programmatic and annotated endpoints, official TCK **737/737** on the development line, after 0.5.0 (xref:dev@foy::tck.adoc#websocket[TCK status]).
 * Peano — Jakarta Expression Language 6.0, official TCK **361/361**.
 * Ibarra — Jakarta Pages 4.0, pages precompiled at build time, on Foy and Peano, official TCK **682/682**.
 * Bodoni — Jakarta Standard Tag Library 3.0; the official Tags tests pass **541/541** on Ibarra, Foy and Peano, a compatibility measurement, not a certification.
@@ -245,7 +245,6 @@ Work in progress:
 
 * Tassis — Jakarta Messaging 3.1 with an in-memory broker, in the JVM or over AMQP 1.0 (official TCK 903/903 of the applicable tests, not released yet).
 * Erasmus — Jakarta Validation 3.1 (engine and built-in constraints working, not released yet).
-* Jakarta WebSocket 2.2 — annotated endpoints and the official TCK, on Foy.
 * HTTP/3 / QUIC — Chappe, planned.
 
 Full per-module breakdown: xref:roadmap.adoc[Consolidated roadmap].

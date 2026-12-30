@@ -2,7 +2,7 @@
 :description: Overview of module boundaries, dependency matrix, and cross-cutting invariants.
 
 [.lead]
-The Vidocq ecosystem is composed of twenty-two modules — fourteen Jakarta EE bricks, the Vidocq Runtime orchestrator included, plus eight MicroProfile implementations. All but Erasmus and Tassis live in one repository, `Vidocq/vidocq`, and are released together under one version. This page describes their boundaries, their interfaces, and the cross-cutting choices that apply uniformly to all of them.
+The Vidocq ecosystem is composed of twenty-two modules — fourteen Jakarta EE bricks, the Vidocq Runtime orchestrator included, plus eight MicroProfile implementations. All but Erasmus live in one repository, `Vidocq/vidocq`, and all of them but Tassis, still in the incubator of that repository, are released together under one version. This page describes their boundaries, their interfaces, and the cross-cutting choices that apply uniformly to all of them.
 
 [#_c4_view_container_level]
 == Module boundaries

@@ -15,11 +15,6 @@ This page aggregates the progress of all twenty-two modules — fourteen Jakarta
 | HTTP/3 / QUIC
 | planned
 
-| —
-| xref:foy::index.adoc[Foy]
-| Jakarta WebSocket 2.2 — annotated endpoints, official TCK
-| planned
-
 | M4
 | xref:cassini::index.adoc[Cassini]
 | Performance and footprint — hot-path allocations, end-to-end benchmarks
@@ -81,7 +76,7 @@ This page aggregates the progress of all twenty-two modules — fourteen Jakarta
 
 === Vauban — CDI 4.1 Lite
 
-* **Done**: build-time injection graph resolution, Maven plugin, JUnit integration, Class-File API + APT generation, class loader and application layer (Java SE launcher, Vidocq dev mode), official CDI 4.1 Lite TCK **774/774**.
+* **Done**: build-time injection graph resolution, Maven plugin, JUnit integration, Class-File API + APT generation, class loader and application layer (Java SE launcher, Vidocq dev mode), official CDI 4.1 Lite TCK **775/775**.
 * **In progress**: `ScopedValue` propagation for scoped contexts.
 * **Coming up**: CDI 4.1 Full (beyond Lite).
 * Details: xref:vauban::index.adoc[Vauban].
@@ -94,8 +89,7 @@ This page aggregates the progress of all twenty-two modules — fourteen Jakarta
 
 === Foy — Servlet 6.1
 
-* **Done**: official Jakarta Servlet 6.1 TCK — **1707 passing of 1714 run**, no failure (the 7 skipped are HTTP/2 server push); Chappe transport integration, Vauban CDI integration; Jakarta WebSocket 2.2 server, programmatic API, on Chappe's WebSocket.
-* **Coming up**: Jakarta WebSocket 2.2 annotated endpoints and its official TCK.
+* **Done**: official Jakarta Servlet 6.1 TCK — **1707 passing of 1714 run**, no failure (the 7 skipped are HTTP/2 server push); Chappe transport integration, Vauban CDI integration; Jakarta WebSocket 2.2 on Chappe's WebSocket: programmatic endpoints, `@ServerEndpoint` and `@ClientEndpoint` classes, official WebSocket 2.2 TCK **737/737** (the annotated endpoints and the TCK on the development line, after 0.5.0: xref:dev@foy::tck.adoc#websocket[TCK status]).
 * Details: xref:foy::index.adoc[Foy].
 
 === Cassini — Jakarta REST 4.0
@@ -190,7 +184,7 @@ The assembled runtime passes **1888 official MicroProfile TCK tests** across the
 
 == Track progress
 
-Reproducible bugs and performance numbers are recorded in each component's folder (at the root of the Erasmus and Tassis repositories):
+Reproducible bugs and performance numbers are recorded in each component's folder (at the root of the Erasmus repository):
 
 * `BUG.md` — reproducible bugs, hypotheses, status.
 * `BENCH.md` — JMH/wrk/comparative runs, deltas vs previous run.

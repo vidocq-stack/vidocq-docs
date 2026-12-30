@@ -34,10 +34,14 @@ content:
     - url: https://codefloe.com/Vidocq/erasmus.git
       branches: [main]
       start_paths: [docs/en]
-    - url: https://codefloe.com/Vidocq/tassis.git
-      branches: [main]
-      start_paths: [docs/en]
-    # Every component but erasmus and tassis lives in the monorepo since 2026-11-19: its dev docs (main) come from
+    # Tassis is in the monorepo's incubator since 2026-12-06: built and tested, never released. Its docs come from
+    # main only, in a source of their own: the release branches of the monorepo do not hold its folder, and
+    # `branches: HEAD` (the default branch, main) keeps it out of the release cut, which versions the sources
+    # whose branches list names main.
+    - url: https://codefloe.com/Vidocq/vidocq.git
+      branches: HEAD
+      start_paths: [vidocq-incubator/vidocq-components-jakartaee/tassis/docs/en]
+    # Every component but erasmus lives in the monorepo (tassis since 2026-12-06): its dev docs (main) come from
     # its folder there; its released docs come from the docs-archive branches above.
     - url: https://codefloe.com/Vidocq/vidocq.git
       branches: [main, docs/0.5.0, docs/0.4.0]
@@ -97,7 +101,7 @@ asciidoc:
     kroki-default-format: svg
 
     # --- Source URLs (centralized: change here, not in the modules) ---
-    # Every component but erasmus and tassis is a folder of the monorepo, Vidocq/vidocq: its attribute points at
+    # Every component but erasmus is a folder of the monorepo, Vidocq/vidocq: its attribute points at
     # that folder, so that {repo-<component>}/BENCH.md is a file of the component.
     repo-vidocq: 'https://codefloe.com/Vidocq/vidocq'
     repo-chappe: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-components/vidocq-components-transport/chappe'
@@ -120,7 +124,7 @@ asciidoc:
     repo-humboldt: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-components/vidocq-components-microprofile/humboldt'
     repo-grimm: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-components/vidocq-components-microprofile/grimm'
     repo-erasmus: 'https://codefloe.com/Vidocq/erasmus'
-    repo-tassis: 'https://codefloe.com/Vidocq/tassis'
+    repo-tassis: 'https://codefloe.com/Vidocq/vidocq/src/branch/main/vidocq-incubator/vidocq-components-jakartaee/tassis'
     repo-benchmarks: 'https://codefloe.com/Vidocq/vidocq-benchmarks'
 
     # --- Jakarta / MicroProfile spec URLs (canonical jakarta.ee) ---
