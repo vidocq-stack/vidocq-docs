@@ -26,9 +26,9 @@ vidocq extension add data-mansart transactions-mansart migration-vdsmlt
 [source]
 ----
   pool-mansart added too: data-mansart needs it
-✔ Added pool-mansart  (io.vidocq.runtime.extensions.jakartaee.web:vidocq-runtime-mansart-pool-extension)
-✔ Added data-mansart  (io.vidocq.runtime.extensions.jakartaee.web:vidocq-runtime-mansart-data-extension)
-✔ Added transactions-mansart  (io.vidocq.runtime.extensions.jakartaee.web:vidocq-runtime-mansart-transactions-extension)
+✔ Added pool-mansart  (io.vidocq.runtime.extensions.jakartaee:vidocq-runtime-mansart-pool-extension)
+✔ Added data-mansart  (io.vidocq.runtime.extensions.jakartaee:vidocq-runtime-mansart-data-extension)
+✔ Added transactions-mansart  (io.vidocq.runtime.extensions.jakartaee:vidocq-runtime-mansart-transactions-extension)
 ✔ Added migration-vdsmlt  (io.vidocq.runtime.extensions.essentials:vidocq-runtime-vdsmlt-migration-extension)
 ✔ Added org.postgresql:postgresql  (the JDBC driver of the vidocq-runtime-devservice-postgres dev service)
 ✔ Wired vidocq-runtime-devservice-postgres  (on vidocq-runtime-maven-plugin, in test scope with vidocq-runtime-devservices-junit)
